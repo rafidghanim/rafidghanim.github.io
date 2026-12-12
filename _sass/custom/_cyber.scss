@@ -107,19 +107,19 @@
 }
 
 :root,
-html[data-mode='light'],
-html[data-bs-theme='light'] {
+:root[data-mode='light'],
+:root[data-bs-theme='light'] {
   @include cyber-light-vars;
 }
 
-html[data-mode='dark'],
-html[data-bs-theme='dark'] {
+:root[data-mode='dark'],
+:root[data-bs-theme='dark'] {
   @include cyber-dark-vars;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
-  html:not([data-mode]):not([data-bs-theme]) {
+  :root:not([data-mode]):not([data-bs-theme]) {
     @include cyber-dark-vars;
     color-scheme: dark;
   }
