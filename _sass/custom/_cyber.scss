@@ -692,7 +692,7 @@ div[class^='language-'] {
   border-radius: 0.65rem;
   background: var(--code-bg);
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
-  overflow-x: auto;
+  overflow: hidden;
 }
 
 .post-article .content pre,
@@ -705,7 +705,30 @@ div.highlighter-rouge .highlight,
   border-radius: 0;
   background: var(--code-inner-bg);
   box-shadow: none;
+}
+
+figure.highlight .highlight,
+div.highlighter-rouge .highlight {
   overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 28%, var(--border)) transparent;
+}
+
+figure.highlight .highlight::-webkit-scrollbar,
+div.highlighter-rouge .highlight::-webkit-scrollbar {
+  height: 6px;
+}
+
+figure.highlight .highlight::-webkit-scrollbar-track,
+div.highlighter-rouge .highlight::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+figure.highlight .highlight::-webkit-scrollbar-thumb,
+div.highlighter-rouge .highlight::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 28%, var(--border));
 }
 
 figure.highlight,
@@ -790,9 +813,9 @@ td.rouge-code pre {
 
 .code-header {
   color: var(--code-muted);
-  border: 1px solid var(--code-border);
+  border: 0;
   border-bottom: 1px solid color-mix(in srgb, var(--code-border) 76%, transparent);
-  border-radius: 0.65rem 0.65rem 0 0;
+  border-radius: 0;
   background: var(--code-header);
 }
 
@@ -885,6 +908,22 @@ html[data-bs-theme='dark'] .code-header {
   border-color: var(--code-border);
 }
 
+.highlight .w {
+  color: inherit;
+  background: transparent;
+}
+
+:root[data-mode='dark'] .highlight .nl,
+:root[data-bs-theme='dark'] .highlight .nl {
+  color: #7dd3fc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]):not([data-bs-theme]) .highlight .nl {
+    color: #7dd3fc;
+  }
+}
+
 .post-header h1 {
   max-width: 18ch;
   color: var(--heading-color);
@@ -909,7 +948,23 @@ footer {
     line-height: 1.75;
   }
 
-  .post-header h1 {
+  .highlight .w {
+  color: inherit;
+  background: transparent;
+}
+
+:root[data-mode='dark'] .highlight .nl,
+:root[data-bs-theme='dark'] .highlight .nl {
+  color: #7dd3fc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]):not([data-bs-theme]) .highlight .nl {
+    color: #7dd3fc;
+  }
+}
+
+.post-header h1 {
     max-width: none;
     font-size: 2rem;
   }
