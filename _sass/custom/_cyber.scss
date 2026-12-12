@@ -851,64 +851,66 @@ pre code {
   background: var(--inline-code-bg);
 }
 
-html[data-theme='light'] pre,
-html[data-theme='light'] .highlight,
-html[data-mode='light'] pre,
-html[data-mode='light'] .highlight,
-html[data-bs-theme='light'] pre,
-html[data-bs-theme='light'] .highlight {
+:root[data-theme='light'] pre,
+:root[data-theme='light'] .highlight,
+:root[data-mode='light'] pre,
+:root[data-mode='light'] .highlight,
+:root[data-bs-theme='light'] pre,
+:root[data-bs-theme='light'] .highlight {
   color: var(--code-text);
   background: var(--code-inner-bg);
 }
 
-html[data-theme='light'] figure.highlight,
-html[data-theme='light'] div.highlighter-rouge,
-html[data-mode='light'] figure.highlight,
-html[data-mode='light'] div.highlighter-rouge,
-html[data-bs-theme='light'] figure.highlight,
-html[data-bs-theme='light'] div.highlighter-rouge {
+:root[data-theme='light'] figure.highlight,
+:root[data-theme='light'] div.highlighter-rouge,
+:root[data-mode='light'] figure.highlight,
+:root[data-mode='light'] div.highlighter-rouge,
+:root[data-bs-theme='light'] figure.highlight,
+:root[data-bs-theme='light'] div.highlighter-rouge {
   color: var(--code-text);
   background: var(--code-bg);
 }
 
-html[data-theme='dark'] pre,
-html[data-theme='dark'] .highlight,
-html[data-mode='dark'] pre,
-html[data-mode='dark'] .highlight,
-html[data-bs-theme='dark'] pre,
-html[data-bs-theme='dark'] .highlight {
+:root[data-theme='dark'] pre,
+:root[data-theme='dark'] .highlight,
+:root[data-mode='dark'] pre,
+:root[data-mode='dark'] .highlight,
+:root[data-bs-theme='dark'] pre,
+:root[data-bs-theme='dark'] .highlight {
   color: var(--code-text);
   background: var(--code-inner-bg);
 }
 
-html[data-theme='dark'] figure.highlight,
-html[data-theme='dark'] div.highlighter-rouge,
-html[data-mode='dark'] figure.highlight,
-html[data-mode='dark'] div.highlighter-rouge,
-html[data-bs-theme='dark'] figure.highlight,
-html[data-bs-theme='dark'] div.highlighter-rouge {
+:root[data-theme='dark'] figure.highlight,
+:root[data-theme='dark'] div.highlighter-rouge,
+:root[data-mode='dark'] figure.highlight,
+:root[data-mode='dark'] div.highlighter-rouge,
+:root[data-bs-theme='dark'] figure.highlight,
+:root[data-bs-theme='dark'] div.highlighter-rouge {
   color: var(--code-text);
   background: var(--code-bg);
   box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
-html[data-theme='light'] .code-header,
-html[data-mode='light'] .code-header,
-html[data-bs-theme='light'] .code-header {
+:root[data-theme='light'] .code-header,
+:root[data-mode='light'] .code-header,
+:root[data-bs-theme='light'] .code-header {
   color: var(--code-muted);
   background: var(--code-header);
   border-color: var(--code-border);
 }
 
-html[data-theme='dark'] .code-header,
-html[data-mode='dark'] .code-header,
-html[data-bs-theme='dark'] .code-header {
+:root[data-theme='dark'] .code-header,
+:root[data-mode='dark'] .code-header,
+:root[data-bs-theme='dark'] .code-header {
   color: var(--code-muted);
   background: var(--code-header);
   border-color: var(--code-border);
 }
 
-.highlight .w {
+:root .highlight .w,
+:root[data-mode] .highlight .w,
+:root[data-bs-theme] .highlight .w {
   color: inherit;
   background: transparent;
 }
