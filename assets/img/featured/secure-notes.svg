@@ -1,83 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
-  <title id="title">Web Exploitation — Secure Notes</title>
-  <desc id="desc">A dark cyber security thumbnail showing a MongoDB and Mongoose prototype pollution chain leading to an authentication bypass.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#020817"/><stop offset=".58" stop-color="#071525"/><stop offset="1" stop-color="#101d32"/></linearGradient>
-    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0b1b30"/><stop offset="1" stop-color="#030d1b"/></linearGradient>
-    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#00e5ff"/><stop offset="1" stop-color="#159bea"/></linearGradient>
-    <linearGradient id="titleFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9c9dd"/></linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#16415d" stroke-width="1.5" opacity=".55"/></pattern>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#00d9f5"/></marker>
-    <style>
-      .mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
-      .sans{font-family:Inter,Arial,sans-serif}
-      .muted{fill:#9bb2cc}
-      .white{fill:#edf5ff}
-      .cyanText{fill:#19def5}
-      .panelStroke{stroke:#24527a;stroke-width:3}
-    </style>
-  </defs>
-  <rect width="1600" height="900" fill="url(#bg)"/>
-  <rect width="1600" height="900" fill="url(#grid)" opacity=".72"/>
-  <g fill="none" stroke="#0b668c" opacity=".35"><path d="M0 690L260 430M1340 0L1010 330M1600 590L1310 880" stroke-width="3"/><circle cx="1280" cy="120" r="112" stroke-width="2"/><circle cx="1280" cy="120" r="82"/><circle cx="220" cy="760" r="95"/></g>
-  <circle cx="1280" cy="120" r="105" fill="#00b9ec" opacity=".13" filter="url(#glow)"/>
-  <g transform="translate(1430 42)" opacity=".95"><path d="M0 25L42 0L84 25V75L42 100L0 75Z M0 25L42 50L84 25 M42 50V100" fill="none" stroke="#8ee500" stroke-width="8" stroke-linejoin="round"/><text x="42" y="132" class="sans white" text-anchor="middle" font-size="24">HACK THE BOX</text></g>
-
-  <!-- Browser frame -->
-  <rect x="72" y="92" width="1456" height="492" rx="28" fill="url(#panel)" stroke="#2b5b82" stroke-width="4"/>
-  <path d="M72 122Q72 92 102 92H1498Q1528 92 1528 122V154H72Z" fill="#0d1b2e"/>
-  <path d="M72 154H1528" stroke="#254665" stroke-width="2"/>
-  <g><circle cx="116" cy="124" r="13" fill="#ff5c65"/><circle cx="158" cy="124" r="13" fill="#ffc52e"/><circle cx="200" cy="124" r="13" fill="#20c968"/></g>
-  <text x="252" y="135" class="mono white" font-size="29">Secure Notes</text>
-  <text x="1468" y="135" class="mono cyanText" font-size="25" text-anchor="end">HTB / WEB</text>
-
-  <!-- Request panel -->
-  <rect x="100" y="184" width="440" height="330" rx="18" fill="#020b18" stroke="#315b87" stroke-width="3"/>
-  <path d="M100 202Q100 184 118 184H522Q540 184 540 202V246H100Z" fill="#0d1b2d"/>
-  <text x="132" y="226" class="mono white" font-size="27">POST /update</text>
-  <g class="mono" font-size="25">
-    <text x="132" y="286" fill="#e8f1ff">{</text>
-    <text x="164" y="326" fill="#9cc9ef">"noteId": "...",</text>
-    <text x="164" y="366" fill="#ffe34f">"$rename": {</text>
-    <text x="198" y="406" fill="#d8e8fa">"title": "__proto__</text>
-    <text x="198" y="444" fill="#d8e8fa">._peername.address"</text>
-    <text x="164" y="482" fill="#ffe34f">}</text>
-    <text x="132" y="510" fill="#e8f1ff">}</text>
-  </g>
-
-  <!-- Prototype chain -->
-  <rect x="680" y="194" width="350" height="310" rx="20" fill="#041525" stroke="#079bd2" stroke-width="3"/>
-  <text x="855" y="238" class="mono cyanText" font-size="27" text-anchor="middle" font-weight="700">prototype chain</text>
-  <g class="mono" font-size="25" text-anchor="middle">
-    <rect x="716" y="266" width="278" height="58" rx="12" fill="#0b1c31" stroke="#315d8a" stroke-width="3"/><text x="855" y="304" class="white">__proto__</text>
-    <rect x="716" y="342" width="278" height="58" rx="12" fill="#0b1c31" stroke="#315d8a" stroke-width="3"/><text x="855" y="380" class="white">_peername</text>
-    <rect x="716" y="418" width="278" height="58" rx="12" fill="#062b3a" stroke="#00e5f5" stroke-width="3"/><text x="855" y="456" class="cyanText">address=127.0.0.1</text>
-  </g>
-
-  <!-- Flag endpoint -->
-  <rect x="1168" y="194" width="310" height="310" rx="20" fill="#03101d" stroke="#00c9e8" stroke-width="3"/>
-  <text x="1200" y="238" class="mono white" font-size="27">GET /flag</text>
-  <g transform="translate(1270 270)"><rect x="0" y="42" width="112" height="92" rx="14" fill="#08cce8"/><path d="M22 48V30C22 -8 90 -8 90 30V48" fill="none" stroke="#08cce8" stroke-width="13" stroke-linecap="round"/><circle cx="56" cy="82" r="11" fill="#04101d"/><path d="M56 90V111" stroke="#04101d" stroke-width="9" stroke-linecap="round"/></g>
-  <text x="1323" y="444" class="mono" fill="#20ed75" font-size="27" text-anchor="middle" font-weight="700">remoteAddress</text>
-  <text x="1323" y="478" class="mono" fill="#20ed75" font-size="27" text-anchor="middle">== localhost</text>
-
-  <!-- Flow arrows -->
-  <g fill="none" stroke="url(#cyan)" stroke-width="7" marker-end="url(#arrow)" filter="url(#glow)"><path d="M556 350H658"/><path d="M1046 350H1146"/></g>
-  <text x="606" y="314" class="mono white" font-size="22" text-anchor="middle">$rename</text>
-  <text x="1096" y="314" class="mono white" font-size="22" text-anchor="middle">bypass</text>
-
-  <!-- Stack labels -->
-  <g class="mono" font-size="22" text-anchor="middle">
-    <g><rect x="176" y="536" width="210" height="42" rx="21" fill="#0b1b2e" stroke="#345475" stroke-width="2"/><text x="281" y="564" class="muted">Express</text></g>
-    <g><rect x="408" y="536" width="230" height="42" rx="21" fill="#0b1b2e" stroke="#345475" stroke-width="2"/><text x="523" y="564" class="muted">Mongoose</text></g>
-    <g><rect x="660" y="536" width="230" height="42" rx="21" fill="#0b1b2e" stroke="#345475" stroke-width="2"/><text x="775" y="564" class="cyanText">MongoDB</text></g>
-    <g><rect x="912" y="536" width="300" height="42" rx="21" fill="#0b1b2e" stroke="#345475" stroke-width="2"/><text x="1062" y="564" class="muted">HTB{redacted}</text></g>
-  </g>
-
-  <!-- Headline -->
-  <text x="72" y="730" class="sans" fill="url(#titleFill)" font-size="108" font-weight="900" font-style="italic" letter-spacing="-3">WEB EXPLOITATION</text>
-  <text x="78" y="795" class="mono muted" font-size="34">mongoose / $rename / prototype pollution / auth bypass</text>
-  <rect x="76" y="824" width="520" height="10" rx="5" fill="url(#cyan)" filter="url(#glow)"/>
-  <text x="1525" y="850" class="mono" fill="#55718f" font-size="17" text-anchor="end">WRITEUP SERIES  /  01</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Secure Notes CTF thumbnail">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#020817"/><stop offset=".58" stop-color="#07111f"/><stop offset="1" stop-color="#111827"/></linearGradient>
+ <linearGradient id="accent" gradientUnits="userSpaceOnUse" x1="72" y1="0" x2="1528" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+ <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M25 0V100M0 28H100" fill="none" stroke="#173047" stroke-width="1" opacity=".55"/></pattern>
+ <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#22d3ee"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="url(#bg)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="url(#grid)" stroke="none" stroke-width="1"/>
+<circle cx="1300" cy="100" r="135" fill="#22d3ee" opacity=".13" filter="url(#glow)"/>
+<circle cx="120" cy="760" r="100" fill="#38bdf8" opacity=".10" filter="url(#glow)"/>
+<rect x="72" y="70" width="1456" height="86" rx="22" fill="#0b1728" stroke="#294968" stroke-width="2"/>
+<circle cx="116" cy="113" r="12" fill="#ef4444"/>
+<circle cx="156" cy="113" r="12" fill="#f59e0b"/>
+<circle cx="196" cy="113" r="12" fill="#22c55e"/>
+<text x="244" y="122" fill="#e2e8f0" font-size="28" font-family="'DejaVu Sans Mono', monospace" font-weight="700">CTF WRITEUP</text>
+<text x="1276" y="121" fill="#22d3ee" font-size="24" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="end">WEB</text>
+<g transform="translate(1312 91)" fill="none" stroke="#9fef00" stroke-width="3" stroke-linejoin="round"><path d="M0 11L19 0L38 11L19 22Z"/><path d="M0 11V33L19 44V22"/><path d="M38 11V33L19 44"/></g>
+<text x="1364" y="110" fill="#e2e8f0" font-size="16" font-family="'DejaVu Sans Mono', monospace" font-weight="700">HACK</text>
+<text x="1364" y="130" fill="#e2e8f0" font-size="16" font-family="'DejaVu Sans Mono', monospace" font-weight="700">THE BOX</text>
+<rect x="72" y="184" width="1456" height="420" rx="24" fill="#0b1728" stroke="#315477" stroke-width="2"/>
+<rect x="100" y="220" width="420" height="300" rx="16" fill="#061323" stroke="none" stroke-width="1"/>
+<rect x="100" y="220" width="420" height="48" rx="16" fill="#0d1b2e" stroke="none" stroke-width="1"/>
+<rect x="100" y="250" width="420" height="18" rx="0" fill="#0d1b2e" stroke="none" stroke-width="1"/>
+<path d="M100 268H520" fill="none" stroke="#294968" stroke-width="1" />
+<rect x="100" y="220" width="420" height="300" rx="16" fill="none" stroke="#294968" stroke-width="2"/>
+<text x="122" y="252" fill="#22d3ee" font-size="20" font-family="'DejaVu Sans Mono', monospace" font-weight="700">REQUEST</text>
+<text x="124" y="320" fill="#c7d7e8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="400">POST /update</text>
+<text x="124" y="372" fill="#c7d7e8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="400">&quot;$rename&quot;: {</text>
+<text x="124" y="424" fill="#c7d7e8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="400">&quot;__proto__&quot;</text>
+<text x="124" y="476" fill="#22d3ee" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="600">&quot;_peername.address&quot;</text>
+<rect x="1090" y="220" width="410" height="300" rx="16" fill="#061323" stroke="none" stroke-width="1"/>
+<rect x="1090" y="220" width="410" height="48" rx="16" fill="#0d1b2e" stroke="none" stroke-width="1"/>
+<rect x="1090" y="250" width="410" height="18" rx="0" fill="#0d1b2e" stroke="none" stroke-width="1"/>
+<path d="M1090 268H1500" fill="none" stroke="#294968" stroke-width="1" />
+<rect x="1090" y="220" width="410" height="300" rx="16" fill="none" stroke="#294968" stroke-width="2"/>
+<text x="1112" y="252" fill="#38bdf8" font-size="20" font-family="'DejaVu Sans Mono', monospace" font-weight="700">TARGET</text>
+<text x="1114" y="320" fill="#c7d7e8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="400">GET /flag</text>
+<text x="1114" y="372" fill="#c7d7e8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="400">remoteAddress</text>
+<text x="1114" y="424" fill="#c7d7e8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="400">127.0.0.1</text>
+<text x="1114" y="476" fill="#38bdf8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="600">flag returned</text>
+<text x="800" y="244" fill="#22d3ee" font-size="22" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">EXPLOIT CHAIN</text>
+<rect x="625" y="282" width="350" height="62" rx="14" fill="#0c1b2e" stroke="#315477" stroke-width="3"/>
+<text x="800" y="321" fill="#e2e8f0" font-size="22" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">NOSQL $RENAME</text>
+<path d="M800 346V364" fill="none" stroke="#42617d" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="625" y="370" width="350" height="62" rx="14" fill="#0c1b2e" stroke="#315477" stroke-width="3"/>
+<text x="800" y="409" fill="#e2e8f0" font-size="22" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">PROTO POLLUTION</text>
+<path d="M800 434V452" fill="none" stroke="#42617d" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="625" y="458" width="350" height="62" rx="14" fill="#0c1b2e" stroke="#22d3ee" stroke-width="3"/>
+<text x="800" y="497" fill="#22d3ee" font-size="22" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">LOCALHOST BYPASS</text>
+<path d="M530 380H610" fill="none" stroke="url(#accent)" stroke-width="7" marker-end="url(#arrow)" filter="url(#glow)"/>
+<path d="M985 380H1080" fill="none" stroke="url(#accent)" stroke-width="7" marker-end="url(#arrow)" filter="url(#glow)"/>
+<rect x="72" y="626" width="140" height="52" rx="26" fill="#0c1728" stroke="#315477" stroke-width="2"/>
+<text x="142.0" y="659" fill="#22d3ee" font-size="18" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">WEB</text>
+<rect x="230" y="626" width="188" height="52" rx="26" fill="#0c1728" stroke="#315477" stroke-width="2"/>
+<text x="324.0" y="659" fill="#cbd5e1" font-size="18" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">CTF WRITEUP</text>
+<rect x="436" y="626" width="284" height="52" rx="26" fill="#0c1728" stroke="#315477" stroke-width="2"/>
+<text x="578.0" y="659" fill="#cbd5e1" font-size="18" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">TECHNICAL BREAKDOWN</text>
+<text x="72" y="778" fill="#f1f5f9" font-size="86" font-family="'DejaVu Sans', Arial, sans-serif" font-weight="800">SECURE NOTES</text>
+<text x="72" y="832" fill="#9fb6d1" font-size="29" font-family="'DejaVu Sans Mono', monospace" font-weight="400">Mongoose  / prototype pollution / localhost-only /flag bypass</text>
+<rect x="72" y="858" width="520" height="10" rx="5" fill="url(#accent)" stroke="none" stroke-width="1"/>
 </svg>

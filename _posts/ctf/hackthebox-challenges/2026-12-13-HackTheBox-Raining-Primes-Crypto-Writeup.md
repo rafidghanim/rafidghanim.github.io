@@ -9,7 +9,7 @@ categories:
 tags:
   - crypto
   - hackthebox
-image: raning-primes/raining-primes-thumbnail.svg
+image: /assets/img/raining-primes/raining-primes-thumbnail.svg
 author: rafidghanim
 toc: true
 featured: true
