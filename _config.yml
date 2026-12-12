@@ -28,8 +28,8 @@ logo: /assets/img/avatar.jpg
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
-url: "https://rafidghanim.github.io"
-
+#url: "https://rafidghanim.github.io"
+url : "https://r4f.my.id"
 github:
   username: rafidghanim # change to your GitHub username
 
