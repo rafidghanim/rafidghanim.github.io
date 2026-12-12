@@ -9,6 +9,12 @@ categories:
 tags:
   - crypto
   - hackthebox
+  - agcd
+  - lll
+  - lattice
+  - rsa
+  - aes
+  - homomorphic-encryption
 image: /assets/img/raining-primes/raining-primes-thumbnail.svg
 author: rafidghanim
 toc: true
