@@ -30,6 +30,8 @@ logo: /assets/img/avatar.jpg
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
 #url: "https://rafidghanim.github.io"
 url : "https://r4f.my.id"
+baseurl: ""
+
 github:
   username: rafidghanim # change to your GitHub username
 
