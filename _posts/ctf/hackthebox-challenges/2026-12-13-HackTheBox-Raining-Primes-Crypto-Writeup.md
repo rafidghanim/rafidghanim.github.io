@@ -26,7 +26,7 @@ featured: true
 | **Category** | Cryptography |
 | **Source** | `server.py` |
 | **Solver** | `solve2.py` |
-| **Flag** | `HTB{148d7a3e544e818667edfa1046b43afb}` |
+| **Flag** | `HTB{redacted}` |
 
 The server generates a secret 640-bit prime `r`, derives an RSA modulus `n = p * q` and a random 256-bit AES key, and gives an interactive menu:
 
