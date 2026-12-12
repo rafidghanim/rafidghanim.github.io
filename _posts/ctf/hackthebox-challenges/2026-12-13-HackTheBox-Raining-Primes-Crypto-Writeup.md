@@ -197,7 +197,9 @@ if __name__ == '__main__':
 
 Each prime from option 1 satisfies:
 
-$$x_i = a_i \cdot r + b_i, \quad 0 \le b_i < 2^{256} \ll r \approx 2^{640}$$
+```text
+x_i = a_i * r + b_i,   0 <= b_i < 2^256 << r ≈ 2^640
+```
 
 Finding `r` from multiple `x_i` is the **Approximate Common Divisor (AGCD)** problem. Using `t = 8` samples `x_0, ..., x_7`, we build the Simultaneous Diophantine Approximation (SDA) lattice:
 
@@ -211,7 +213,9 @@ Finding `r` from multiple `x_i` is the **Approximate Common Divisor (AGCD)** pro
 
 The integer linear combination `(a_0, a_1, ..., a_7) * M` produces:
 
-$$(a_0 \cdot 2^{257},\; a_0 b_1 - a_1 b_0,\; \dots,\; a_0 b_7 - a_7 b_0)$$
+```text
+(a_0 * 2^257, a_0*b_1 - a_1*b_0, ..., a_0*b_7 - a_7*b_0)
+```
 
 Each coordinate is about 641 bits, which is much shorter than the lattice determinant, so LLL finds this vector. Dividing the first entry by `2**257` gives `a_0`, and since `b_0 < r`, we get `r = x_0 // a_0` exactly. We verify `r` by checking that `x_i % r < 2**257` for every sample.
 
@@ -223,7 +227,9 @@ Once `r` is known, we can abuse `update_key` by sending `k1 = [r + 2] * 256`.
 - Modulo `r`, `k0_i = m_i` where `m_i = 2 * b_noise + b_i < 2**257`.
 - Therefore:
 
-$$k_i \bmod r = m_i \cdot (r + 2) \bmod r = 2 m_i$$
+```text
+k_i mod r = m_i * (r + 2) mod r = 2 * m_i
+```
 
 Because `2 * m_i < 2**258 < r`, no modular reduction wraps around. Every `2 * m_i` is even, so `(k_i % r) % 2 == 0` for all 256 bits, resetting `self.key` to `b"\x00" * 32`.
 
@@ -231,7 +237,9 @@ Because `2 * m_i < 2**258 < r`, no modular reduction wraps around. Every `2 * m_
 
 Writing `p = a_p * r + b_p` and `q = a_q * r + b_q`, their product is:
 
-$$n = (a_p a_q) r^2 + (a_p b_q + a_q b_p) r + b_p b_q$$
+```text
+n = (a_p * a_q) * r^2 + (a_p * b_q + a_q * b_p) * r + b_p * b_q
+```
 
 Since `b_p * b_q < 2**512 < r` and `a_p * b_q + a_q * b_p` is around 640 bits, expanding `n` in base `r`:
 
@@ -243,7 +251,7 @@ c2 = n // r ** 2
 
 gives the coefficients of `f(x) = c2 * x^2 + c1 * x + c0` with `f(r) = n`. A small carry from the middle term into `c2` is handled by testing `(c2 - k, c1 + k * r)` for `k in range(4)`.
 
-Factoring `f(x)` over $\mathbb{Z}$ with SymPy's `factor_list` yields `(a_p * x + b_p)(a_q * x + b_q)`, and evaluating a linear factor at `x = r` recovers `p`.
+Factoring `f(x)` over ℤ with SymPy's `factor_list` yields `(a_p * x + b_p)(a_q * x + b_q)`, and evaluating a linear factor at `x = r` recovers `p`.
 
 ### 4. Decrypting the Flag
 
@@ -324,4 +332,4 @@ print(unpad(AES.new(bytes(32), AES.MODE_ECB).decrypt(ct), 16).decode())
 
 1. Leaking multiple primes of the form `a * r + b` with small `b` creates an AGCD instance that LLL can solve.
 2. `update_key` accepts any `k1` in `(r, 2**384 * r]`, so multiplying by `r + 2` doubles the plaintext noise modulo `r` and forces every parity bit to `0`.
-3. Once `r` is known, `n` behaves like a low-degree integer polynomial in `r` that factors directly over $\mathbb{Z}[x]$.
+3. Once `r` is known, `n` behaves like a low-degree integer polynomial in `r` that factors directly over ℤ[x].
