@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rafidghanim.github.io/sitemap.xml
+Sitemap: https://r4f.my.id/sitemap.xml

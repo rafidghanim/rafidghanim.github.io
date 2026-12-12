@@ -10,6 +10,7 @@ author: rafidghanim
 toc: true
 comments: true
 hidden: true
+sitemap: false
 ---
 
 2025-12-30-HTB-Tinsel-Trouble.md

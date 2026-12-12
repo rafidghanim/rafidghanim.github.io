@@ -8,6 +8,9 @@
     name="viewport"
     content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover"
   >
+  {% if page.hidden %}
+    <meta name="robots" content="noindex, nofollow">
+  {% endif %}
 
   {%- capture seo_tags -%}
     {% seo %}
@@ -17,8 +20,14 @@
     {% assign src = page.image.path | default: page.image %}
 
     {% unless src contains '://' %}
+      {% assign og_src = src %}
+      {% assign src_ext = src | slice: -4, 4 %}
+      {% if src_ext == '.svg' %}
+        {% assign og_src = src | replace: '.svg', '.png' %}
+      {% endif %}
+
       {%- capture img_url -%}
-        {% include media-url.html src=src subpath=page.media_subpath absolute=true %}
+        {% include media-url.html src=og_src subpath=page.media_subpath absolute=true %}
       {%- endcapture -%}
 
       {%- capture old_url -%}{{ src | absolute_url }}{%- endcapture -%}

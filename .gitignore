@@ -39,3 +39,4 @@ _templates/*
 tools/generate-category-thumbnails.sh
 
 assets/img/thumbnails/*
+!assets/img/thumbnails/ctf.png
