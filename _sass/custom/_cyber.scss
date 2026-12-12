@@ -107,17 +107,19 @@
 }
 
 :root,
-html[data-mode='light'] {
+html[data-mode='light'],
+html[data-bs-theme='light'] {
   @include cyber-light-vars;
 }
 
-html[data-mode='dark'] {
+html[data-mode='dark'],
+html[data-bs-theme='dark'] {
   @include cyber-dark-vars;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
-  html:not([data-mode]) {
+  html:not([data-mode]):not([data-bs-theme]) {
     @include cyber-dark-vars;
     color-scheme: dark;
   }
@@ -829,7 +831,9 @@ pre code {
 html[data-theme='light'] pre,
 html[data-theme='light'] .highlight,
 html[data-mode='light'] pre,
-html[data-mode='light'] .highlight {
+html[data-mode='light'] .highlight,
+html[data-bs-theme='light'] pre,
+html[data-bs-theme='light'] .highlight {
   color: var(--code-text);
   background: var(--code-inner-bg);
 }
@@ -837,7 +841,9 @@ html[data-mode='light'] .highlight {
 html[data-theme='light'] figure.highlight,
 html[data-theme='light'] div.highlighter-rouge,
 html[data-mode='light'] figure.highlight,
-html[data-mode='light'] div.highlighter-rouge {
+html[data-mode='light'] div.highlighter-rouge,
+html[data-bs-theme='light'] figure.highlight,
+html[data-bs-theme='light'] div.highlighter-rouge {
   color: var(--code-text);
   background: var(--code-bg);
 }
@@ -845,7 +851,9 @@ html[data-mode='light'] div.highlighter-rouge {
 html[data-theme='dark'] pre,
 html[data-theme='dark'] .highlight,
 html[data-mode='dark'] pre,
-html[data-mode='dark'] .highlight {
+html[data-mode='dark'] .highlight,
+html[data-bs-theme='dark'] pre,
+html[data-bs-theme='dark'] .highlight {
   color: var(--code-text);
   background: var(--code-inner-bg);
 }
@@ -853,21 +861,25 @@ html[data-mode='dark'] .highlight {
 html[data-theme='dark'] figure.highlight,
 html[data-theme='dark'] div.highlighter-rouge,
 html[data-mode='dark'] figure.highlight,
-html[data-mode='dark'] div.highlighter-rouge {
+html[data-mode='dark'] div.highlighter-rouge,
+html[data-bs-theme='dark'] figure.highlight,
+html[data-bs-theme='dark'] div.highlighter-rouge {
   color: var(--code-text);
   background: var(--code-bg);
   box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
 html[data-theme='light'] .code-header,
-html[data-mode='light'] .code-header {
+html[data-mode='light'] .code-header,
+html[data-bs-theme='light'] .code-header {
   color: var(--code-muted);
   background: var(--code-header);
   border-color: var(--code-border);
 }
 
 html[data-theme='dark'] .code-header,
-html[data-mode='dark'] .code-header {
+html[data-mode='dark'] .code-header,
+html[data-bs-theme='dark'] .code-header {
   color: var(--code-muted);
   background: var(--code-header);
   border-color: var(--code-border);
@@ -947,7 +959,7 @@ footer {
    Light Mode - Cyber Glass
 ========================= */
 
-html:not([data-mode="dark"]) .mermaid {
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid {
   background:
     linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
     radial-gradient(circle at 18% 12%, rgba(14, 165, 233, 0.35), transparent 28%),
@@ -961,7 +973,7 @@ html:not([data-mode="dark"]) .mermaid {
   position: relative;
 }
 
-html:not([data-mode="dark"]) .mermaid::before {
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -974,15 +986,15 @@ html:not([data-mode="dark"]) .mermaid::before {
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
 }
 
-html:not([data-mode="dark"]) .mermaid svg {
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid svg {
   position: relative;
   z-index: 1;
 }
 
-html:not([data-mode="dark"]) .mermaid .node rect,
-html:not([data-mode="dark"]) .mermaid .node polygon,
-html:not([data-mode="dark"]) .mermaid .node circle,
-html:not([data-mode="dark"]) .mermaid .node ellipse {
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .node rect,
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .node polygon,
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .node circle,
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .node ellipse {
   fill: rgba(255, 255, 255, 0.88) !important;
   stroke: #0ea5e9 !important;
   stroke-width: 1.8px !important;
@@ -991,28 +1003,28 @@ html:not([data-mode="dark"]) .mermaid .node ellipse {
     drop-shadow(0 0 10px rgba(168, 85, 247, 0.16));
 }
 
-html:not([data-mode="dark"]) .mermaid .nodeLabel,
-html:not([data-mode="dark"]) .mermaid .nodeLabel p {
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .nodeLabel,
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .nodeLabel p {
   color: #0f172a !important;
   fill: #0f172a !important;
   font-weight: 800 !important;
 }
 
-html:not([data-mode="dark"]) .mermaid .edgePath path,
-html:not([data-mode="dark"]) .mermaid .flowchart-link {
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .edgePath path,
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .flowchart-link {
   stroke: #0ea5e9 !important;
   stroke-width: 2.4px !important;
   filter: drop-shadow(0 0 6px rgba(14, 165, 233, 0.35));
 }
 
-html:not([data-mode="dark"]) .mermaid marker path {
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid marker path {
   fill: #0ea5e9 !important;
   stroke: #0ea5e9 !important;
 }
 
-html:not([data-mode="dark"]) .mermaid .edgeLabel,
-html:not([data-mode="dark"]) .mermaid .edgeLabel span,
-html:not([data-mode="dark"]) .mermaid .labelBkg {
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .edgeLabel,
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .edgeLabel span,
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .labelBkg {
   background: rgba(255, 255, 255, 0.92) !important;
   color: #0f172a !important;
   fill: rgba(255, 255, 255, 0.92) !important;
@@ -1111,7 +1123,7 @@ html:not([data-mode="dark"]) .mermaid .labelBkg {
    Light Mode - Cyber Glass
 ========================= */
 
-html:not([data-mode="dark"]) .mermaid {
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid {
   background:
     linear-gradient(rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.48)),
     radial-gradient(circle at 18% 12%, rgba(14, 165, 233, 0.35), transparent 28%),
@@ -1124,16 +1136,16 @@ html:not([data-mode="dark"]) .mermaid {
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
-html:not([data-mode="dark"]) .mermaid::before {
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid::before {
   background-image:
     linear-gradient(rgba(14, 165, 233, 0.09) 1px, transparent 1px),
     linear-gradient(90deg, rgba(14, 165, 233, 0.09) 1px, transparent 1px);
 }
 
-html:not([data-mode="dark"]) .mermaid .node rect,
-html:not([data-mode="dark"]) .mermaid .node polygon,
-html:not([data-mode="dark"]) .mermaid .node circle,
-html:not([data-mode="dark"]) .mermaid .node ellipse {
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .node rect,
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .node polygon,
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .node circle,
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .node ellipse {
   fill: rgba(255, 255, 255, 0.9) !important;
   stroke: #0ea5e9 !important;
   stroke-width: 1.8px !important;
@@ -1142,30 +1154,30 @@ html:not([data-mode="dark"]) .mermaid .node ellipse {
     drop-shadow(0 0 10px rgba(168, 85, 247, 0.16));
 }
 
-html:not([data-mode="dark"]) .mermaid .nodeLabel,
-html:not([data-mode="dark"]) .mermaid .nodeLabel p,
-html:not([data-mode="dark"]) .mermaid .label,
-html:not([data-mode="dark"]) .mermaid .label p {
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .nodeLabel,
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .nodeLabel p,
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .label,
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .label p {
   color: #0f172a !important;
   fill: #0f172a !important;
   font-weight: 800 !important;
 }
 
-html:not([data-mode="dark"]) .mermaid .edgePath path,
-html:not([data-mode="dark"]) .mermaid .flowchart-link {
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .edgePath path,
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .flowchart-link {
   stroke: #0ea5e9 !important;
   stroke-width: 2.4px !important;
   filter: drop-shadow(0 0 6px rgba(14, 165, 233, 0.35));
 }
 
-html:not([data-mode="dark"]) .mermaid marker path {
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid marker path {
   fill: #0ea5e9 !important;
   stroke: #0ea5e9 !important;
 }
 
-html:not([data-mode="dark"]) .mermaid .edgeLabel,
-html:not([data-mode="dark"]) .mermaid .edgeLabel span,
-html:not([data-mode="dark"]) .mermaid .labelBkg {
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .edgeLabel,
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .edgeLabel span,
+html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .mermaid .labelBkg {
   background: rgba(255, 255, 255, 0.92) !important;
   color: #0f172a !important;
   fill: rgba(255, 255, 255, 0.92) !important;
