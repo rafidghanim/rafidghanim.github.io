@@ -5,7 +5,7 @@ description: "Hack The Box Apollo writeup covering FlowiseAI authentication bypa
 date: 2024-12-15
 categories:
   - writeup
-  - ctf
+  - hackthebox
 tags:
   - hackthebox
   - linux

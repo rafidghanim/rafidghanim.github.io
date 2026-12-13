@@ -5,7 +5,7 @@ description: "Crypto writeup for the Hack The Box Raining Primes challenge, cove
 date: 2026-12-13
 categories:
   - writeup
-  - ctf
+  - hackthebox
 tags:
   - crypto
   - hackthebox

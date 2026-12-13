@@ -3,7 +3,7 @@ layout: post
 title: "Hack The Box - Secure Notes"
 description: "Abusing an unfiltered Mongoose update to inject a MongoDB $rename operator, pollute Node's socket peer address, and bypass a localhost-only flag route."
 date: 2026-06-07 10:00:43 +0700
-categories: [writeup, ctf]
+categories: [writeup, hackthebox]
 tags: [web, hackthebox, nodejs, express, mongoose, mongodb, nosql-injection, prototype-pollution]
 ctf: "Hack The Box"
 challenge: "Secure Notes"

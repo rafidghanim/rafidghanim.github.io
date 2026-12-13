@@ -5,7 +5,7 @@ description: Hack The Box Connected writeup covering FreePBX CVE-2025-57819 RCE 
 date: 2026-12-12
 categories:
   - writeup
-  - ctf
+  - hackthebox
 tags:
   - hackthebox
   - linux

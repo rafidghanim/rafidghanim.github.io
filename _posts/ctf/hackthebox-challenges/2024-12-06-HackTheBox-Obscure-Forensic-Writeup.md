@@ -5,7 +5,7 @@ description: "Forensics writeup for the Hack The Box Obscure challenge, covering
 date: 2024-11-23
 categories:
   - writeup
-  - ctf
+  - hackthebox
 tags:
   - forensics
   - hackthebox

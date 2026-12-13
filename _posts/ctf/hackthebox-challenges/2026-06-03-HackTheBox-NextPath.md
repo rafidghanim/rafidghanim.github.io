@@ -3,7 +3,7 @@ layout: post
 title: "Hack The Box - NextPath"
 description: "Solving NextPath by abusing a Next.js API route, duplicate query parameters, multiline regex behavior, and a path truncation bug to read the flag."
 date: 2026-06-03 08:15:00 +0700
-categories: [writeup, ctf]
+categories: [writeup, hackthebox]
 tags: [web, nextjs, path-traversal, hackthebox]
 ctf: "Hack The Box"
 challenge: "NextPath"
