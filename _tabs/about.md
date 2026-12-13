@@ -26,8 +26,8 @@ I am actively improving my ability to explain technical work clearly. The posts 
 
 ## Contact
 
-- GitHub: [github.com/rafidghanim](https://github.com/rafidghanim)
+- GitHub: [rafidghanim](https://github.com/rafidghanim)
 - Hack The Box: [0xr4f](https://app.hackthebox.com/users/400167)
-- CTFtime: [user/186537](https://ctftime.org/user/186537)
+- CTFtime: [gr3yr4t](https://ctftime.org/user/186537)
 - LinkedIn: [Rafid Ghani Mahadri](https://id.linkedin.com/in/rafid-ghani-mahadri-b7ab02256)
 - Email: [rafid.researcher@gmail.com](mailto:rafid.researcher@gmail.com)
