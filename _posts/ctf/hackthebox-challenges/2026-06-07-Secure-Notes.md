@@ -10,7 +10,7 @@ challenge: "Secure Notes"
 category: "Web"
 difficulty: "Medium"
 points: 0
-author: "gr3yr4t"
+author: rafidghanim
 toc: true
 comments: true
 image: /assets/img/featured/secure-notes.svg
