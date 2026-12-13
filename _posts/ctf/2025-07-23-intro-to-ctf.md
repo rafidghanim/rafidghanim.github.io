@@ -5,7 +5,7 @@ description: "Beginner-friendly introduction to Capture The Flag competitions an
 date: 2022-07-23 14:00:00 +0700
 categories: ctf
 tags: [ctf, ctftime, cybersecurity, hacking, beginner]
-image: /assets/img/thumbnails/ctf-intro.svg
+image: /assets/img/thumbnails/ctf.svg
 author: rafidghanim
 comments: true
 toc: true
