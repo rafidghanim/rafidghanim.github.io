@@ -94,10 +94,10 @@ c = pow(m, self.e, self.n)
 return self.n, self.e, c
 ```
 
-<details>
+<details markdown="1">
 <summary>Full server.py source</summary>
 
-```py
+```python
 #!/usr/bin/env python3
 
 from ast import literal_eval
