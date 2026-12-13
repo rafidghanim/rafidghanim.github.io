@@ -8,38 +8,17 @@ Hi, I'm **Rafid Ghani Mahadri** (also known by my cybersecurity alias **`0xr4f`*
 
 I use this blog to document my learning process, challenge writeups, exploit development notes, and technical research. My goal is not only to publish final payloads, but also to explain the reasoning, failed attempts, debugging process, and technical details behind each solve.
 
-## Focus Areas
-
-- Web exploitation
-- Binary exploitation
-- Cryptography
-- Reverse engineering
-- Digital forensics
-- OSINT
-- Security research
-
 ## Tools I Often Use
 
-- Python
-- pwntools
-- Ghidra
-- Burp Suite
-- Docker
-- SageMath
-- GDB / pwndbg
-- ROPgadget
-- Wireshark
-- Linux
+- **Web**: Burp Suite
+- **Pwn & Reversing**: GDB / pwndbg, pwntools, ROPgadget, Ghidra
+- **Crypto**: Python, SageMath
+- **Forensics & Environment**: Wireshark, Linux, Docker
 
-## What I Write About
+## What's on This Blog
 
-- CTF writeups
-- Vulnerability analysis
-- Exploit development notes
-- Cryptography challenge solving
-- Reverse engineering notes
-- Forensic investigation notes
-- Practical debugging and reproduction steps
+- [CTF Writeups](/categories/ctf/) & [Hack The Box](/categories/hackthebox/) — vulnerability analysis, exploit development, crypto, reversing, forensics, and OSINT notes
+- [Kuliah](/categories/kuliah/) — study notes on computer science and digital systems
 
 ## Current Direction
 
@@ -48,5 +27,7 @@ I am actively improving my ability to explain technical work clearly. The posts 
 ## Contact
 
 - GitHub: [github.com/rafidghanim](https://github.com/rafidghanim)
+- Hack The Box: [0xr4f](https://app.hackthebox.com/users/400167)
+- CTFtime: [user/186537](https://ctftime.org/user/186537)
 - LinkedIn: [Rafid Ghani Mahadri](https://id.linkedin.com/in/rafid-ghani-mahadri-b7ab02256)
 - Email: [rafid.researcher@gmail.com](mailto:rafid.researcher@gmail.com)
