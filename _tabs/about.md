@@ -11,9 +11,9 @@ I use this blog to document my learning process, challenge writeups, exploit dev
 ## Tools I Often Use
 
 - **Web**: Burp Suite
-- **Pwn & Reversing**: GDB / pwndbg, pwntools, ROPgadget, Ghidra
+- **Pwn & Reversing**: GDB / pwndbg, pwntools, ROPgadget, Ghidra, IDA Pro, Frida
 - **Crypto**: Python, SageMath
-- **Forensics & Environment**: Wireshark, Linux, Docker
+- **Forensics & Environment**: Wireshark, Volatility 3, Autopsy, FTK Imager, Linux, Docker
 
 ## What's on This Blog
 
