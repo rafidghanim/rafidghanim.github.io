@@ -4,7 +4,7 @@ title: "GEMASTIK Divisi II Reverse Engineering Qual 2026"
 description: "Writeup lengkap kategori Reverse Engineering babak penyisihan GEMASTIK XIX Divisi II 2026: Dot Matrix, hexlock, Matematika Menyenangkan Bukan, dan wraith."
 date: 2026-12-20 00:00:00 +0700
 categories: [writeup, ctf]
-tags: [reverse, gemastik, vm, go, rust, tauri, aes-gcm]
+tags: [reversing, gemastik, vm, anti-debug, garble, go, rust, tauri, aes-gcm, gdb]
 author: rafidghanim
 image: /assets/img/gemastik-div-ii/logo_div_ii.png
 toc: true
