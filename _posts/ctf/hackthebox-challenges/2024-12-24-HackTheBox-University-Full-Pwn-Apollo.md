@@ -14,7 +14,7 @@ tags:
   - cve-2024-31621
   - rclone
   - privilege-escalation
-image: /assets/img/featured/hackthebox-logo.svg
+image: /assets/img/featured/apollo.svg
 author: rafidghanim
 toc: true
 featured: true
