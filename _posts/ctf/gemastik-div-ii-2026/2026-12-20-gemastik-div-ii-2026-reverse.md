@@ -35,15 +35,6 @@ Di tulisan ini saya mencoba *upsolve* soal-soal Reverse Engineering babak penyis
 | Matematika Menyenangkan Bukan | Reverse | Hard | 500 | hanzo |
 | wraith | Reverse | Hard | 500 | ac3 |
 
-## Ringkasan Solusi
-
-| Challenge | Ide Utama |
-| --- | --- |
-| Dot Matrix | Reverse VM 8-bit kustom pada `printer_emu` dan `firmware.rom`, lalu balikkan pengecekan `service_code` 8-byte. |
-| hexlock | Bypass anti-debug `TracerPid:` di `gdb`, ekstrak kunci AES-128-GCM dari memori sebelum `aes.NewCipher`, lalu dekripsi ciphertext target. |
-| Matematika Menyenangkan Bukan | Simulasikan rantai SHA-256 sepanjang 1.000.000 level dari binary Rust + Tauri secara deterministik di Python untuk mendekripsi `certificate`. |
-| wraith | Dekripsi 320 instruksi bytecode VM berbasis SplitMix64, lalu jalankan seluruh operasi bijektif VM secara mundur dari nilai target. |
-
 ---
 
 ## Dot Matrix
@@ -58,7 +49,7 @@ Di tulisan ini saya mencoba *upsolve* soal-soal Reverse Engineering babak penyis
 
 ### Ringkasan
 
-`printer_emu` adalah emulator x86-64 (statically linked, stripped) untuk VM 8-bit kustom yang memuat `firmware.rom` (931 byte) dan merender output *dot-matrix* ke `page.pbm`. Dari tabel opcode VM dan `firmware.rom`, terlihat pengecekan `service_code` 8-byte yang bisa dibalik (`dm8-2026`) untuk membuka *keystream* PRNG dan mencetak flag.
+`printer_emu` adalah emulator x86-64 (statically linked, stripped) untuk VM 8-bit kustom. Program ini memuat `firmware.rom` (931 byte) lalu menggambar hasil *dot-matrix* ke `page.pbm`. Setelah membaca tabel opcode VM dan isi `firmware.rom`, terlihat cek `service_code` 8-byte yang rumusnya bisa dibalik (`dm8-2026`) untuk membuka *keystream* PRNG dan mencetak flag.
 
 ### Solusi
 
@@ -103,9 +94,9 @@ Opcode utama dari tabel `0x47d110` yang muncul di firmware:
 | `0x60` / `0x61` | `IN rA, port` / `OUT rA, port` | Baca input `service_code` dan gambar ke kanvas |
 
 Di `firmware.rom`:
-1. `0x002f`: membaca 8 byte `service_code` ke `0x8000..0x8007`.
-2. `0x0041`: memvalidasi setiap byte dengan `R2 = ((R2 + sc[i]) & 0xff) ^ 0x3f` (nilai awal `R2 = 0x5a`) terhadap `rom[0x02a5..0x02ac]`.
-3. `0x00f6` & `0x013e`: menurunkan seed PRNG 4-byte dari `sc[0..7]` dan melakukan XOR-dekripsi `rom[0x02ad..0x03a2]` langsung ke output *dot-matrix*.
+1. `0x002f`: membaca 8 byte `service_code` ke alamat `0x8000..0x8007`.
+2. `0x0041`: mengecek tiap byte dengan rumus `R2 = ((R2 + sc[i]) & 0xff) ^ 0x3f` (nilai awal `R2 = 0x5a`) lalu mencocokkannya dengan `rom[0x02a5..0x02ac]`.
+3. `0x00f6` & `0x013e`: membuat seed 4-byte di `0x8010..0x8013` dari `sc[0..7]` lalu menjalankan **Xorshift32** pada 4 register 8-bit `R0..R3` (dimulai dengan 13x `SHL`/`RCL` pada `0x0155..0x01bb`) untuk meng-XOR `rom[0x02ad..0x03a2]` langsung ke output *dot-matrix*.
 
 Potongan disassembly `firmware.rom` untuk pembacaan input (`0x002f`), validasi (`0x0041`, diulang 8 kali untuk indeks `0..7`), dan derivasi seed (`0x00f6`):
 
@@ -210,7 +201,7 @@ GEMASTIK19{TH3_PR1NT3R_SP34KS_D0T_M4TR1X}
 
 ### Ringkasan
 
-`hexlock` adalah binary ELF 64-bit (x86-64, statically linked, stripped) yang dikompilasi dari Go dan diobfuskasi dengan garble. Program mengenkripsi input flag memakai AES-128-GCM dan membandingkan hasilnya (66 byte) dengan ciphertext target yang tertanam di binary. Kalau pemeriksaan anti-debug `TracerPid:` dilewati di `gdb`, kunci AES 16-byte bisa diambil langsung dari memori sebelum `aes.NewCipher` dipanggil, lalu ciphertext-nya didekripsi untuk mendapat flag.
+`hexlock` adalah binary ELF 64-bit Go (statically linked, stripped) yang diobfuskasi dengan garble. Program mengenkripsi input flag memakai AES-128-GCM, lalu membandingkan hasilnya (66 byte) dengan ciphertext target di dalam binary. Kalau cek anti-debug `TracerPid:` dilewati di `gdb`, kita bisa mengambil kunci AES 16-byte langsung dari memori sebelum `aes.NewCipher` dipanggil, lalu mendekripsi ciphertext target untuk mendapat flag.
 
 ### Analisis Teknis
 
@@ -264,7 +255,7 @@ Bagian penting dari potongan ini ada di `0x4acc4a` (`test %al,%al`) yang menentu
   1. Membaca argumen CLI (`[0x573948] > 1`) atau membaca `stdin` dengan prompt `flag> `, lalu melakukan trim (`0x4acfea` -> `0x45ebc0`) dan konversi ke `[]byte`.
   2. Memanggil `0x4acba0` (`0x4ad015`) untuk membentuk kunci AES 16-byte.
   3. Memanggil `0x4acd40` (`0x4ad040`) untuk mengenkripsi input dengan AES-128-GCM.
-  4. Memeriksa panjang output harus sama dengan `[0x56f498]` (`66` byte) lalu membandingkan byte-per-byte secara konstan-waktu (`0x4ad0ae..0x4ad0c6`) terhadap target ciphertext di `[0x56f490]` (`0x567660`).
+  4. Memastikan panjang output sama dengan `[0x56f498]` (`66` byte), lalu membandingkannya byte per byte (`0x4ad0ae..0x4ad0c6`) dengan ciphertext target di `[0x56f490]` (`0x567660`).
 
 #### 2. Enkripsi AES-128-GCM (`0x4acd40`)
 
@@ -286,7 +277,7 @@ Fungsi `0x4acba0` menyusun buffer 16-byte (`buf[0..15]`) dari beberapa komponen:
 5. Shard 5 (`buf[6..8]`, `0x4ac120`, worker `0x4ac4a0`): brute-force paralel (goroutine `0..0x1000000`) hingga `sha256(buf[:16])[:8] == 5666e823b54cec14` (`0x567090`), menghasilkan `buf` lengkap `8e688b51e0dd68dcd35b357f344c27b2`.
 6. Anti-Debug (`0x4ac700` di `0x4acc45`): membaca `/proc/self/status` (`0x4d4693`) untuk baris `TracerPid:` (`0x4d3a7f`). Jika nilainya bukan `"0"` (`0x4d3458`), instruksi `0x4acc4e` mengeksekusi `buf[5] ^= 0x11` untuk merusak kunci.
 7. Shard 6 (Self-Integrity Hash ELF, `0x4ac840` di `0x4acc5a`): membuka `/proc/self/exe` (`0x4d4034`), memindai section ELF `SHT_PROGBITS` berflag `SHF_WRITE`, mengenolkan target ciphertext jika ada, lalu mengambil 16 byte pertama dari `sha256` (`0x4745c0`).
-8. CPUID & Mixing (`0x4ad140` & `0x4acc8c..0x4acce4`): mengambil `cpuid(eax=1, ecx=0).edx & 0x07808011` (`0x4acc83`), lalu menghitung tiap byte kunci:
+8. CPUID & Mixing (`0x4ad140` & `0x4acc8c..0x4acce4`): mengambil `cpuid(eax=1, ecx=0).edx & 0x07808011` (`0x4acc83`). Mask `0x07808011` hanya memilih bit EDX `[0, 4, 15, 23, 24, 25, 26]` (`FPU`, `TSC`, `CMOV`, `MMX`, `FXSR`, `SSE`, `SSE2`), yang semuanya merupakan fitur wajib arsitektur baseline x86-64 sehingga nilainya tetap sama di semua mesin x86-64. Tiap byte kunci lalu dihitung dengan:
 
    ```text
    key[i] = rol8(data_5671a0[i] ^ buf[i], 3) ^ elf_hash[i] ^ ((cpuid_masked >> ((i % 4) * 8)) & 0xff)
@@ -369,11 +360,11 @@ __int128 sub_4ACBA0()
 
 ### Solusi & Skrip Solver
 
-Fungsi `0x4acba0` mencampur 6 komponen berbeda, termasuk brute-force 24-bit (`0x4ac120`) dan hash section ELF (`0x4ac840`) yang memfilter `SectionHeader` spesifik serta mengenolkan byte ciphertext. Daripada mereimplementasikan ulang parsing ELF hasil obfuskasi `garble` yang rawan meleset di offset struct, lebih aman mengambil kunci 16-byte langsung saat `aes.NewCipher` (`0x4acd77`) dipanggil.
+Fungsi `0x4acba0` menggabungkan 6 komponen, termasuk brute-force 24-bit (`0x4ac120`) dan hash section ELF (`0x4ac840`) yang memilih `SectionHeader` tertentu lalu mengenolkan byte ciphertext. Daripada menulis ulang parsing ELF hasil obfuskasi `garble` yang rawan salah offset, jauh lebih mudah mengambil kunci 16-byte langsung saat `aes.NewCipher` (`0x4acd77`) dipanggil.
 
-Agar kunci tidak dirusak oleh `TracerPid:` di `0x4ac700` (yang memicu `0x4acc4e`: `buf[5] ^= 0x11` ketika `TracerPid != 0`), kita berhenti di `0x4acc4a` (`test al, al`) dan memaksa `$rax = 0` di `gdb`. Sinyal `SIGURG` juga perlu diabaikan dengan `handle SIGURG nostop noprint pass`, karena runtime Go mengirimkannya terus-menerus untuk *async preemption* goroutine saat brute-force 24-bit berjalan.
+Supaya kunci tidak dirusak oleh cek `TracerPid:` di `0x4ac700` (yang menjalankan `0x4acc4e`: `buf[5] ^= 0x11` saat ada debugger), kita pasang breakpoint di `0x4acc4a` (`test al, al`) lalu paksa `$rax = 0` di `gdb`. Sinyal `SIGURG` juga perlu diabaikan dengan `handle SIGURG nostop noprint pass` agar `gdb` tidak terus berhenti karena sinyal internal goroutine Go saat brute-force berjalan.
 
-Program memakai `AES-128-GCM` dengan `key` dan `nonce` yang tidak bergantung pada input user. Input hanya menjadi plaintext yang dienkripsi lalu dicocokkan dengan ciphertext target (`0x567660`), sehingga mendekripsi ciphertext target dengan kunci yang diambil di `$rax` pada `0x4acd77` (`7f8a7205095edb11515d302c2695808a`) langsung menghasilkan flag sekaligus memvalidasi 16-byte GCM tag-nya.
+Karena `key` dan `nonce` AES-128-GCM tidak bergantung pada input user, input hanya dienkripsi lalu dicocokkan dengan ciphertext target (`0x567660`). Pada Go register ABI, `crypto/aes.NewCipher(key []byte)` menerima header slice sebagai `(ptr=RAX, len=RBX, cap=RCX)`, sehingga membaca 16 byte di `$rax` tepat pada `0x4acd77` (`7f8a7205095edb11515d302c2695808a`) langsung memberi kunci AES final untuk mendekripsi ciphertext target sekaligus memverifikasi 16-byte GCM tag.
 
 Skrip solver berikut mengotomasi langkah `gdb` tersebut dan mendekripsi flag:
 
@@ -433,7 +424,7 @@ GEMASTIK19{6_sh4rd5_r34ss3mbl3_th3_g0ph3r5_s3cr3t}
 
 ### Ringkasan
 
-`MatematikaMenyenangkanBukan.exe` adalah aplikasi desktop berbasis Rust + Tauri (v2.11.5) (`id.gemastik.mmb`, crate `mmb`). Untuk mendapatkan flag (`certificate`), pemain harus menyelesaikan 1.000.000 level secara berurutan karena kunci dekripsi flag diturunkan dari rantai hash SHA-256 sepanjang 1.000.000 iterasi. Seluruh transisi state-nya deterministik tanpa input rahasia eksternal, jadi rantai hash ini bisa disimulasikan di Python dalam waktu kurang dari satu detik.
+`MatematikaMenyenangkanBukan.exe` adalah aplikasi desktop Rust + Tauri v2.11.5 (`id.gemastik.mmb`, crate `mmb`). Untuk mendapat flag (`certificate`), pemain harus menamatkan 1.000.000 level berurutan karena kunci dekripsi flag berasal dari rantai hash SHA-256 sepanjang 1.000.000 iterasi. Karena semua perpindahan state selalu tetap dan tidak memakai input rahasia dari luar, rantai hash ini bisa kita hitung langsung di Python dalam waktu kurang dari satu detik.
 
 ### Analisis Binary
 
@@ -563,7 +554,7 @@ Ketika `level == 1_000_000`:
 
 ### Solusi
 
-Karena `Game.state` awal berasal dari konstanta `.rdata` (`0x14024749c`) dan seluruh transisi level `0..999.999` hanya bergantung pada `state`, `inv`, dan nomor `level` tanpa RNG eksternal maupun input rahasia user, kita tidak perlu mengotomatisasi UI Tauri. Cukup ekstrak `init_seed` dan `enc_flag` dari file PE, lalu simulasikan 1.000.000 iterasi SHA-256 langsung di Python:
+Karena `Game.state` awal berasal dari konstanta `.rdata` (`0x14024749c`) dan semua level `0..999.999` hanya bergantung pada `state`, `inv`, dan nomor `level` (tanpa angka acak atau input rahasia dari luar), kita tidak perlu mengklik UI Tauri. Cukup ambil `init_seed` dan `enc_flag` dari file PE, lalu jalankan 1.000.000 iterasi SHA-256 di Python:
 
 <details markdown="1">
 <summary>solve_mmb.py</summary>
@@ -651,7 +642,7 @@ GEMASTIK19{m4th_15_fun_unt1l_l3v3l_1000000}
 
 ### Ringkasan
 
-`wraith` adalah binary ELF x86-64 (statically linked, stripped) yang memvalidasi flag menggunakan VM kustom berisi 320 instruksi 3-byte yang terenkripsi oleh stream cipher berbasis SplitMix64. Seluruh operasi VM-nya bijektif (invertible), jadi flag bisa dipulihkan langsung dengan mendekripsi bytecode VM lalu menjalankan instruksinya secara mundur dari nilai target.
+`wraith` adalah binary ELF x86-64 (statically linked, stripped) yang mengecek flag memakai VM kustom berisi 320 instruksi 3-byte. Bytecode VM ini dienkripsi dengan stream cipher berbasis SplitMix64. Karena setiap operasi di dalam VM bisa dibalik satu per satu, kita cukup mendekripsi bytecode-nya lalu menjalankan semua instruksi secara mundur dari nilai target.
 
 ### Solusi
 
@@ -764,7 +755,12 @@ flowchart LR
     TGT -.->|"Inversi mundur 320 instruksi"| IN
 ```
 
-Dari tabel opcode di atas, terlihat tidak ada operasi yang menghilangkan informasi: penjumlahan, XOR, rotasi bit, rotasi siklik 4 instruksi `MOV`, dan perkalian dengan bilangan ganjil modulo `2^64` semuanya bijektif dan punya invers tunggal. Karena itu kita tidak memerlukan SMT solver seperti Z3; cukup mulai dari `reg[0..3] = target[0..3]` lalu jalankan seluruh 320 instruksi dari belakang ke depan.
+Dari hasil dekripsi 961 byte bytecode VM, tata letak instruksinya memastikan seluruh transformasi dapat dibalik langsung tanpa permutasi indeks:
+- `insns[0..3]` adalah `(0x11, k, k)` untuk `k = 0..3` (`reg[k] = inp[k]`), `insns[316..319]` adalah `(0x77, k, k)` (`r8 |= reg[k] ^ target[k]`), dan byte ke-960 adalah `0x88` (`HALT`).
+- Operasi penjumlahan, XOR, rotasi bit, dan perkalian dengan bilangan ganjil modulo `2^64` masing-masing memiliki invers tunggal.
+- Opcode `0x55` (`MOV`) secara individual menimpa register, tetapi di bytecode hanya muncul dalam blok 4 instruksi `[(0x55, 4, 1), (0x55, 1, 2), (0x55, 2, 3), (0x55, 3, 4)]` menggunakan `r4` sebagai scratch, yaitu rotasi siklik `(r1, r2, r3) <- (r2, r3, r1)` yang inversnya `(r1, r2, r3) <- (r3, r1, r2)`.
+
+Karena itu kita tidak butuh SMT solver seperti Z3; cukup mulai dari `reg[0..3] = target[0..3]` lalu jalankan 320 instruksi dari belakang ke depan (dengan `assert` pada pola `0x55` untuk memastikan asumsi tidak dilanggar).
 
 <details markdown="1">
 <summary>solve_wraith.py</summary>
@@ -877,12 +873,12 @@ GEMASTIK19{n3st3d_vm_MUL0_ant1z3_1nv_h4nd!!}
 
 | Challenge | Platform / Bahasa | Proteksi Utama | Strategi Penyelesaian |
 | --- | --- | --- | --- |
-| Dot Matrix | Linux x86-64 / C (custom VM 8-bit) | Bytecode VM kustom + output PBM | Mapping jump-table opcode, lalu inversi validasi `service_code` secara aljabar |
-| hexlock | Linux x86-64 / Go (garble) | Obfuskasi simbol, 6-shard key, `TracerPid:`, `SIGURG` | Dynamic analysis di `gdb`, bypass `TracerPid`, ekstrak kunci final AES-128-GCM |
-| Matematika Menyenangkan Bukan | Windows x86-64 / Rust + Tauri | 1.000.000 iterasi rantai SHA-256 di aplikasi GUI | Static analysis fungsi transisi state, lalu simulasi deterministik di Python |
-| wraith | Linux x86-64 / C (custom VM 64-bit) | Bytecode terenkripsi SplitMix64 + 320 instruksi VM | Dekripsi bytecode secara statis, lalu eksekusi mundur operasi bijektif dari target |
+| Dot Matrix | Linux x86-64 / C (custom VM 8-bit) | Bytecode VM kustom + output PBM | Petakan jump-table opcode, lalu balikkan rumus cek `service_code` |
+| hexlock | Linux x86-64 / Go (garble) | Obfuskasi simbol, 6-shard key, `TracerPid:`, `SIGURG` | Debugging di `gdb`, lewati `TracerPid`, ambil kunci final AES-128-GCM |
+| Matematika Menyenangkan Bukan | Windows x86-64 / Rust + Tauri | 1.000.000 iterasi rantai SHA-256 di aplikasi GUI | Baca fungsi update state secara statis, lalu simulasikan di Python |
+| wraith | Linux x86-64 / C (custom VM 64-bit) | Bytecode terenkripsi SplitMix64 + 320 instruksi VM | Dekripsi bytecode secara statis, lalu jalankan mundur dari nilai target |
 
-Dua dari empat soal (Dot Matrix dan wraith) memakai VM kustom yang seluruh operasinya bisa dibalik tanpa perlu SMT solver. Di hexlock, jalur dinamis lewat `gdb` jauh lebih hemat waktu daripada mereimplementasikan ulang parsing ELF hasil obfuskasi garble, sementara di Matematika Menyenangkan Bukan fokus utamanya ada pada memisahkan logika state Rust dari lapisan GUI Tauri.
+Dua dari empat soal (Dot Matrix dan wraith) memakai VM kustom yang semua operasinya bisa dibalik tanpa butuh SMT solver. Di hexlock, cara dinamis lewat `gdb` jauh lebih cepat daripada menulis ulang parsing ELF hasil obfuskasi garble, sementara di Matematika Menyenangkan Bukan kuncinya ada pada memisahkan logika state Rust dari lapisan GUI Tauri.
 
 ---
 
