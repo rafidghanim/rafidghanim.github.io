@@ -14,7 +14,7 @@ author: rafidghanim
 toc: true
 comments: true
 image: /assets/img/featured/secure-notes.svg
-featured: true
+featured: false
 ---
 
 ## Challenge Description
