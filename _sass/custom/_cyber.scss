@@ -693,7 +693,8 @@ search:focus-within {
   > summary {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    text-align: center;
+    justify-content: center;
     gap: 0.75rem;
     padding: 0.75rem 1rem;
     background: var(--surface-2);
@@ -710,15 +711,28 @@ search:focus-within {
       display: none;
     }
 
+    &::before {
+        content: 'L';
+        width: 1rem;
+        height: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent);
+        font-size: 1.2rem;
+        transition: transform 0.2s ease;
+    }
+
     &::after {
-      content: '';
-      width: 0.5rem;
-      height: 0.5rem;
-      border-right: 2px solid var(--accent);
-      border-bottom: 2px solid var(--accent);
-      transform: rotate(-45deg);
-      transition: transform 0.2s ease;
-      flex-shrink: 0;
+        content: 'L';
+        width: 1rem;
+        height: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent);
+        font-size: 1.2rem;
+        transition: transform 0.2s ease;
     }
 
     &:focus-visible {
@@ -732,6 +746,10 @@ search:focus-within {
     color: var(--accent);
 
     &::after {
+      transform: rotate(-135deg);
+    }
+
+    &::before {
       transform: rotate(45deg);
     }
   }
