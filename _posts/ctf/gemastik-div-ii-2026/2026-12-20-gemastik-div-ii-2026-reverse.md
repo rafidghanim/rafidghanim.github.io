@@ -8,6 +8,7 @@ tags: [reverse, gemastik, vm, go, rust, tauri, aes-gcm]
 author: rafidghanim
 image: /assets/img/gemastik-div-ii/logo_div_ii.png
 toc: true
+mermaid: true
 ---
 
 # GEMASTIK Divisi II Reverse Engineering Qual 2026
@@ -85,7 +86,7 @@ objdump -d --start-address=0x4016c0 --stop-address=0x402230 printer_emu
 
 </details>
 
-Hasilnya memperlihatkan VM berbasis *jump-table* (`0x47d110`) dengan 16 register 8-bit (`R0..R15` di `0x4b0410`), pointer 16-bit (`PTR` di `0x4b040c`), RAM 64 KB (`0x4b0420`), serta port I/O:
+Instruksi kuncinya ada di `0x4017af` (membaca 1 byte opcode dari `RAM[PC]`) dan `0x4017cb` (`jmp *0x47d110(,%rcx,8)`) yang langsung melompat ke handler tiap opcode. Hasilnya memperlihatkan VM berbasis *jump-table* (`0x47d110`) dengan 16 register 8-bit (`R0..R15` di `0x4b0410`), pointer 16-bit (`PTR` di `0x4b040c`), RAM 64 KB (`0x4b0420`), serta port I/O:
 - Port `0x20` (`IN` opcode `0x60`): membaca byte dari argumen CLI `service_code`.
 - Port `0x10` (`OUT` opcode `0x61`): menggambar 8 titik vertikal ke kanvas `320x64`, lalu dicetak ke stdout dan `page.pbm` saat `HALT` (`0x01`).
 
@@ -139,9 +140,21 @@ Potongan disassembly `firmware.rom` untuk pembacaan input (`0x002f`), validasi (
 0101: 23 00 b9     XORI  R0, 0xb9     ; dst untuk R1..R3 dgn 0x79, 0x37, 0x9e
 ```
 
+Alur eksekusi firmware di dalam VM:
+
+```mermaid
+flowchart LR
+    A["CLI service_code (8 byte)"] -->|"IN port 0x20"| B["RAM 0x8000..0x8007"]
+    B --> C["Validasi R2 = ((R2 + sc[i]) & 0xff) ^ 0x3f"]
+    C -->|"Cocok rom[0x02a5..0x02ac]"| D["Seed PRNG 4-byte (0x8010..0x8013)"]
+    C -->|"Tidak cocok"| E["HALT (0x00f5)"]
+    D --> F["XOR rom[0x02ad..0x03a2]"]
+    F -->|"OUT port 0x10"| G["Kanvas 320x64 & page.pbm"]
+```
+
 #### Langkah 2: Pulihkan `service_code` dan Jalankan `printer_emu`
 
-Membalikkan loop validasi (`sc[i] = ((target[i] ^ 0x3f) - prev_R2) & 0xff`) menghasilkan `service_code = dm8-2026`, yang bisa dijalankan langsung dengan `./printer_emu firmware.rom dm8-2026` atau melalui skrip solver berikut:
+Karena tiap langkah validasi hanya menjumlahkan `sc[i]` ke `R2` lalu meng-XOR hasilnya dengan `0x3f`, sementara nilai `R2` hasil setiap iterasi tersimpan utuh di `rom[0x02a5..0x02ac]`, kita tidak perlu melakukan brute-force. Membalikkan operasinya (`sc[i] = ((target[i] ^ 0x3f) - prev_R2) & 0xff`) langsung menghasilkan `service_code = dm8-2026`, yang bisa dijalankan dengan `./printer_emu firmware.rom dm8-2026` atau melalui skrip solver berikut:
 
 ```python
 import subprocess
@@ -243,6 +256,8 @@ objdump -d --start-address=0x4acba0 --stop-address=0x4ad150 hexlock
 
 </details>
 
+Bagian penting dari potongan ini ada di `0x4acc4a` (`test %al,%al`) yang menentukan apakah anti-debug merusak kunci lewat `0x4acc53` (`xor $0x11,%eax`), dan `0x4acd77` (`call 0x471740`) tempat kunci 16-byte final diserahkan ke `crypto/aes.NewCipher`.
+
 - Section `.gopclntab` (`0xfbc60`, `nfunc=1915`, `textStart=0x401000`) berisi nama fungsi/simbol teracak (`ZWYq3rN.*`, `z3pG7C.JLHTCtOZU`, `z22ztYvOEtjQ.F1lW1a`, serta nama kosong pada fungsi `main`), ciri khas obfuskator Go garble.
 - String `"Correct!"` (`0xd3755` / VA `0x4d3755`, box di `0x4f7c80`) dan `"Wrong."` (`0xd360d` / VA `0x4d360d`, box di `0x4f7c90`) direferensikan masing-masing pada `0x4ad0e3` dan `0x4ad074` di dalam fungsi `0x4ace40` (`main.main`).
 - Alur `0x4ace40`:
@@ -276,6 +291,22 @@ Fungsi `0x4acba0` menyusun buffer 16-byte (`buf[0..15]`) dari beberapa komponen:
    ```text
    key[i] = rol8(data_5671a0[i] ^ buf[i], 3) ^ elf_hash[i] ^ ((cpuid_masked >> ((i % 4) * 8)) & 0xff)
    ```
+
+Alur derivasi kunci 16-byte sampai validasi AES-GCM:
+
+```mermaid
+flowchart TD
+    S1["Shard 1..4 (XOR, affine, LSB, XOR32)"] --> BUF["buf[0..15]"]
+    S5["Shard 5: brute-force 24-bit SHA-256"] --> BUF
+    BUF --> DBG{"TracerPid != 0? (0x4ac700)"}
+    DBG -->|"Ya"| CORR["buf[5] ^= 0x11 (kunci rusak)"]
+    DBG -->|"Tidak (bypass $rax=0)"| MIX["Mixing: rol8(data ^ buf, 3) ^ elf_hash ^ cpuid"]
+    CORR --> MIX
+    S6["Shard 6: SHA-256 section ELF (0x4ac840)"] --> MIX
+    CPU["CPUID EAX=1 EDX & 0x07808011"] --> MIX
+    MIX -->|"key 16-byte (0x4acd77)"| GCM["AES-128-GCM Seal(nonce, input)"]
+    GCM --> CMP["Bandingkan 66 byte dengan target 0x567660"]
+```
 
 <details markdown="1">
 <summary>Decompiler IDA Pro: sub_4ACBA0</summary>
@@ -532,6 +563,8 @@ Ketika `level == 1_000_000`:
 
 ### Solusi
 
+Karena `Game.state` awal berasal dari konstanta `.rdata` (`0x14024749c`) dan seluruh transisi level `0..999.999` hanya bergantung pada `state`, `inv`, dan nomor `level` tanpa RNG eksternal maupun input rahasia user, kita tidak perlu mengotomatisasi UI Tauri. Cukup ekstrak `init_seed` dan `enc_flag` dari file PE, lalu simulasikan 1.000.000 iterasi SHA-256 langsung di Python:
+
 <details markdown="1">
 <summary>solve_mmb.py</summary>
 
@@ -690,6 +723,11 @@ objdump -d --start-address=0x4017a0 --stop-address=0x401c20 wraith
 
 </details>
 
+Dari potongan tersebut:
+- `0x4018eb..0x40195c`: konstanta `0x9e3779b97f4a7c15`, `0xbf58476d1ce4e5b9`, dan `0x94d049bb133111eb` menandai mixer SplitMix64 yang menghasilkan keystream 8-byte untuk mendekripsi bytecode VM.
+- `0x4019f4..0x401a00`: handler opcode `0x22` menghitung `(x ^ y) + 2*(x & y)`, yang secara matematis identik dengan penjumlahan biasa `(x + y) mod 2^64`.
+- `0x401a10..0x401a41`: loop melangkah 3 byte per instruksi hingga `esi == 0x3c6` (320 instruksi) sambil mendispatch opcode `0x11..0x99`.
+
 Dari disassembly `main` (`0x4017a0..0x401c18`), alur program berjalan sebagai berikut:
 
 1. Validasi Format Input (`0x4017a6..0x401831`)
@@ -716,7 +754,17 @@ Dari disassembly `main` (`0x4017a0..0x401c18`), alur program berjalan sebagai be
 
 #### Langkah 2: Pemulihan Flag dengan Inversi VM
 
-Karena penjumlahan, XOR, rotasi bit, rotasi register siklik, dan perkalian dengan bilangan ganjil modulo `2^64` semuanya memiliki invers yang unik, kita cukup memulai `reg[0..3] = target[0..3]` dan membalik seluruh 320 instruksi dari belakang ke depan.
+Alur validasi VM dan arah pemulihan flag-nya:
+
+```mermaid
+flowchart LR
+    IN["Input 44 byte -> 4x uint64"] --> VM["Eksekusi 320 instruksi VM"]
+    ENC["Bytecode 961 byte (.rodata)"] -->|"Dekripsi SplitMix64"| VM
+    VM -->|"Opcode 0x77"| TGT["Target 4x uint64 (0x489288)"]
+    TGT -.->|"Inversi mundur 320 instruksi"| IN
+```
+
+Dari tabel opcode di atas, terlihat tidak ada operasi yang menghilangkan informasi: penjumlahan, XOR, rotasi bit, rotasi siklik 4 instruksi `MOV`, dan perkalian dengan bilangan ganjil modulo `2^64` semuanya bijektif dan punya invers tunggal. Karena itu kita tidak memerlukan SMT solver seperti Z3; cukup mulai dari `reg[0..3] = target[0..3]` lalu jalankan seluruh 320 instruksi dari belakang ke depan.
 
 <details markdown="1">
 <summary>solve_wraith.py</summary>
@@ -822,6 +870,19 @@ printf 'GEMASTIK19{n3st3d_vm_MUL0_ant1z3_1nv_h4nd!!}\n' | ./wraith
 ```text
 GEMASTIK19{n3st3d_vm_MUL0_ant1z3_1nv_h4nd!!}
 ```
+
+---
+
+## Penutup & Perbandingan
+
+| Challenge | Platform / Bahasa | Proteksi Utama | Strategi Penyelesaian |
+| --- | --- | --- | --- |
+| Dot Matrix | Linux x86-64 / C (custom VM 8-bit) | Bytecode VM kustom + output PBM | Mapping jump-table opcode, lalu inversi validasi `service_code` secara aljabar |
+| hexlock | Linux x86-64 / Go (garble) | Obfuskasi simbol, 6-shard key, `TracerPid:`, `SIGURG` | Dynamic analysis di `gdb`, bypass `TracerPid`, ekstrak kunci final AES-128-GCM |
+| Matematika Menyenangkan Bukan | Windows x86-64 / Rust + Tauri | 1.000.000 iterasi rantai SHA-256 di aplikasi GUI | Static analysis fungsi transisi state, lalu simulasi deterministik di Python |
+| wraith | Linux x86-64 / C (custom VM 64-bit) | Bytecode terenkripsi SplitMix64 + 320 instruksi VM | Dekripsi bytecode secara statis, lalu eksekusi mundur operasi bijektif dari target |
+
+Dua dari empat soal (Dot Matrix dan wraith) memakai VM kustom yang seluruh operasinya bisa dibalik tanpa perlu SMT solver. Di hexlock, jalur dinamis lewat `gdb` jauh lebih hemat waktu daripada mereimplementasikan ulang parsing ELF hasil obfuskasi garble, sementara di Matematika Menyenangkan Bukan fokus utamanya ada pada memisahkan logika state Rust dari lapisan GUI Tauri.
 
 ---
 
