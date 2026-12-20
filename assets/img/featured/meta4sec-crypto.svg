@@ -1,18 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Meta4Sec crypto featured thumbnail">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#020817"/>
-      <stop offset="1" stop-color="#101827"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <circle cx="324" cy="286" r="130" fill="#07111f" stroke="#334155" stroke-width="4"/>
-  <path d="M260 286h128M324 222v128M278 240l92 92M370 240l-92 92" stroke="#22d3ee" stroke-width="7" stroke-linecap="round"/>
-  <rect x="568" y="166" width="430" height="74" rx="8" fill="#07111f" stroke="#334155" stroke-width="3"/>
-  <rect x="568" y="278" width="430" height="74" rx="8" fill="#07111f" stroke="#334155" stroke-width="3"/>
-  <rect x="568" y="390" width="430" height="74" rx="8" fill="#07111f" stroke="#22d3ee" stroke-width="3"/>
-  <text x="604" y="213" fill="#94a3b8" font-family="JetBrains Mono, Consolas, monospace" font-size="28">known plaintext</text>
-  <text x="604" y="325" fill="#94a3b8" font-family="JetBrains Mono, Consolas, monospace" font-size="28">pattern recovery</text>
-  <text x="604" y="437" fill="#e5edf7" font-family="JetBrains Mono, Consolas, monospace" font-size="28">decrypt flag</text>
-  <text x="178" y="552" fill="#e5edf7" font-family="JetBrains Mono, Consolas, monospace" font-size="48" font-weight="700">Meta4Sec 2025 - Crypto</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Meta4Sec 2025 - Crypto CTF thumbnail">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#020817"/><stop offset=".58" stop-color="#07111f"/><stop offset="1" stop-color="#111827"/></linearGradient>
+ <linearGradient id="accent" gradientUnits="userSpaceOnUse" x1="72" y1="0" x2="1528" y2="0"><stop offset="0" stop-color="#facc15"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+ <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M25 0V100M0 28H100" fill="none" stroke="#173047" stroke-width="1" opacity=".55"/></pattern>
+ <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#facc15"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="url(#bg)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="url(#grid)" stroke="none" stroke-width="1"/>
+<circle cx="1300" cy="100" r="135" fill="#facc15" opacity=".13" filter="url(#glow)"/>
+<circle cx="120" cy="760" r="100" fill="#f59e0b" opacity=".10" filter="url(#glow)"/>
+<rect x="72" y="70" width="1456" height="86" rx="22" fill="#0b1728" stroke="#294968" stroke-width="2"/>
+<circle cx="116" cy="113" r="12" fill="#ef4444"/>
+<circle cx="156" cy="113" r="12" fill="#f59e0b"/>
+<circle cx="196" cy="113" r="12" fill="#22c55e"/>
+<text x="244" y="122" fill="#e2e8f0" font-size="28" font-family="'DejaVu Sans Mono', monospace" font-weight="700">CTF WRITEUP</text>
+<text x="1488" y="121" fill="#facc15" font-size="24" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="end">CRYPTO</text>
+<rect x="72" y="184" width="1456" height="420" rx="24" fill="#0b1728" stroke="#315477" stroke-width="2"/>
+<rect x="100" y="220" width="420" height="300" rx="16" fill="#061323" stroke="none" stroke-width="1"/>
+<rect x="100" y="220" width="420" height="48" rx="16" fill="#0d1b2e" stroke="none" stroke-width="1"/>
+<rect x="100" y="250" width="420" height="18" rx="0" fill="#0d1b2e" stroke="none" stroke-width="1"/>
+<path d="M100 268H520" fill="none" stroke="#294968" stroke-width="1" />
+<rect x="100" y="220" width="420" height="300" rx="16" fill="none" stroke="#294968" stroke-width="2"/>
+<text x="122" y="252" fill="#facc15" font-size="20" font-family="'DejaVu Sans Mono', monospace" font-weight="700">CHALLENGES</text>
+<text x="124" y="320" fill="#c7d7e8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="400">Chall 0: word permutation</text>
+<text x="124" y="372" fill="#c7d7e8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="400">test.txt -&gt; output_test</text>
+<text x="124" y="424" fill="#c7d7e8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="400">Chall 1: close 512b primes</text>
+<text x="124" y="476" fill="#facc15" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="600">q = getPrime(16)</text>
+<rect x="1090" y="220" width="410" height="300" rx="16" fill="#061323" stroke="none" stroke-width="1"/>
+<rect x="1090" y="220" width="410" height="48" rx="16" fill="#0d1b2e" stroke="none" stroke-width="1"/>
+<rect x="1090" y="250" width="410" height="18" rx="0" fill="#0d1b2e" stroke="none" stroke-width="1"/>
+<path d="M1090 268H1500" fill="none" stroke="#294968" stroke-width="1" />
+<rect x="1090" y="220" width="410" height="300" rx="16" fill="none" stroke="#294968" stroke-width="2"/>
+<text x="1112" y="252" fill="#f59e0b" font-size="20" font-family="'DejaVu Sans Mono', monospace" font-weight="700">PLAINTEXT</text>
+<text x="1114" y="320" fill="#c7d7e8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="400">OAEP layer decrypted</text>
+<text x="1114" y="372" fill="#c7d7e8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="400">base primes recovered</text>
+<text x="1114" y="424" fill="#c7d7e8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="400">d = inverse(e, phi)</text>
+<text x="1114" y="476" fill="#f59e0b" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="600">2 flags recovered</text>
+<text x="800" y="244" fill="#facc15" font-size="22" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">KEY RECOVERY</text>
+<rect x="625" y="282" width="350" height="62" rx="14" fill="#0c1b2e" stroke="#315477" stroke-width="3"/>
+<text x="800" y="321" fill="#e2e8f0" font-size="22" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">REVERSE PERM</text>
+<path d="M800 346V364" fill="none" stroke="#42617d" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="625" y="370" width="350" height="62" rx="14" fill="#0c1b2e" stroke="#315477" stroke-width="3"/>
+<text x="800" y="409" fill="#e2e8f0" font-size="22" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">BRUTE 16-BIT Q</text>
+<path d="M800 434V452" fill="none" stroke="#42617d" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="625" y="458" width="350" height="62" rx="14" fill="#0c1b2e" stroke="#facc15" stroke-width="3"/>
+<text x="800" y="497" fill="#facc15" font-size="22" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">IROOT FACTOR N</text>
+<path d="M530 380H610" fill="none" stroke="url(#accent)" stroke-width="7" marker-end="url(#arrow)" filter="url(#glow)"/>
+<path d="M985 380H1080" fill="none" stroke="url(#accent)" stroke-width="7" marker-end="url(#arrow)" filter="url(#glow)"/>
+<rect x="72" y="626" width="140" height="52" rx="26" fill="#0c1728" stroke="#315477" stroke-width="2"/>
+<text x="142.0" y="659" fill="#facc15" font-size="18" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">CRYPTO</text>
+<rect x="230" y="626" width="188" height="52" rx="26" fill="#0c1728" stroke="#315477" stroke-width="2"/>
+<text x="324.0" y="659" fill="#cbd5e1" font-size="18" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">CTF WRITEUP</text>
+<rect x="436" y="626" width="284" height="52" rx="26" fill="#0c1728" stroke="#315477" stroke-width="2"/>
+<text x="578.0" y="659" fill="#cbd5e1" font-size="18" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">TECHNICAL BREAKDOWN</text>
+<text x="72" y="778" fill="#f1f5f9" font-size="86" font-family="'DejaVu Sans', Arial, sans-serif" font-weight="800">META4SEC 2025 - CRYPTO</text>
+<text x="72" y="832" fill="#9fb6d1" font-size="29" font-family="'DejaVu Sans Mono', monospace" font-weight="400">permutation cipher / known-plaintext / close-prime RSA / 16-bit q</text>
+<rect x="72" y="858" width="520" height="10" rx="5" fill="url(#accent)" stroke="none" stroke-width="1"/>
 </svg>
