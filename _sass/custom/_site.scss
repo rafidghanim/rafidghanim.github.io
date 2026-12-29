@@ -21,7 +21,9 @@
   font-display: swap;
 }
 
-html[data-mode] {
+// Override Chirpy's :root[data-bs-theme] palette even when the OS prefers light.
+html:root[data-mode] {
+  color-scheme: dark;
   --sans: Inter, system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --pixel: 'R4F Pixel', var(--mono);
@@ -57,7 +59,8 @@ html[data-mode] {
   --inline-code-bg: var(--lift);
   --inline-code-color: var(--link-color);
 }
-html[data-mode='light'] {
+html:root[data-mode='light'] {
+  color-scheme: light;
   --dot-color: rgb(20 95 199 / 16%);
   --main-bg: #f7f9fd;
   --surface: #fff;

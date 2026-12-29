@@ -2,7 +2,8 @@
 
 source "https://rubygems.org"
 
-gem "jekyll-theme-chirpy", "~> 7.3"
+# Keep the theme's CSS and JavaScript identical locally and on GitHub Pages.
+gem "jekyll-theme-chirpy", "7.3.1"
 
 gem "jekyll-feed", "~> 0.17"
 

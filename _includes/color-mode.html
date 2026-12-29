@@ -13,6 +13,7 @@
       const dark = mode === 'dark';
       const changed = root.dataset.mode !== mode;
       root.dataset.mode = mode;
+      root.dataset.bsTheme = mode;
       themeColor.content = dark ? '#090d16' : '#f7f9fd';
       document.getElementById('color-toggle')?.setAttribute(
         'aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'

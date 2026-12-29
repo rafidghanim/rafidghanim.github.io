@@ -18,7 +18,15 @@ function visit(path, store = localStorage, { transitions = false, reduced = fals
   assert.ok(script && script.index < html.indexOf('rel="stylesheet"'));
   assert.match(html, /id="color-toggle"/);
 
-  const root = { dataset: { mode: html.match(/<html[^>]*data-mode="(\w+)"/)[1] } };
+  const root = { dataset: {
+    mode: html.match(/<html[^>]*data-mode="(\w+)"/)[1],
+    bsTheme: html.match(/<html[^>]*data-bs-theme="(\w+)"/)[1]
+  } };
+  function mode() {
+    assert.equal(root.dataset.bsTheme, root.dataset.mode, 'Chirpy and site colors must agree');
+    return root.dataset.mode;
+  }
+  mode();
   const styles = new Map();
   root.style = { setProperty: (name, value) => styles.set(name, value) };
   root.hasAttribute = name => name === 'data-mode';
@@ -42,7 +50,7 @@ function visit(path, store = localStorage, { transitions = false, reduced = fals
     innerWidth: 1000, innerHeight: 700, setTimeout, clearTimeout
   });
   runInContext(script[1], context, { filename: path + 'index.html' });
-  const initial = root.dataset.mode;
+  const initial = mode();
   runInContext(chirpy, context);
   window.Theme = context.Theme;
   assert.equal(window.Theme.visualState, initial);
@@ -52,7 +60,7 @@ function visit(path, store = localStorage, { transitions = false, reduced = fals
   return {
     initial, frames, styles,
     fading: () => 'themeFade' in root.dataset,
-    mode: () => root.dataset.mode,
+    mode,
     toggle: () => button.dispatchEvent(new Event('click')),
     restore: () => window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: true })),
     sync: () => window.dispatchEvent(Object.assign(new Event('storage'), { key: 'color-mode' }))

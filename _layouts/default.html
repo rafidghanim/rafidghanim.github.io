@@ -5,7 +5,8 @@ layout: compress
 <!doctype html>
 {% include origin-type.html %}
 {% include lang.html %}
-<html lang="{{ page.lang | default: site.alt_lang | default: site.lang }}" data-mode="{{ site.theme_mode | default: 'dark' }}">
+{% assign initial_mode = site.theme_mode | default: 'dark' %}
+<html lang="{{ page.lang | default: site.alt_lang | default: site.lang }}" data-mode="{{ initial_mode }}" data-bs-theme="{{ initial_mode }}">
   {% include head.html %}
   <body class="site-shell">
     <a class="skip-link" href="#main">Skip to content</a>
