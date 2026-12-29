@@ -3,59 +3,40 @@ layout: compress
 ---
 
 <!doctype html>
-
 {% include origin-type.html %}
 {% include lang.html %}
-
-{% if site.theme_mode %}
-  {% capture prefer_mode %}data-mode="{{ site.theme_mode }}"{% endcapture %}
-{% endif %}
-
-<!-- `site.alt_lang` can specify a language different from the UI. -->
-<html lang="{{ page.lang | default: site.alt_lang | default: site.lang }}" {{ prefer_mode }}>
+<html lang="{{ page.lang | default: site.alt_lang | default: site.lang }}" data-mode="{{ site.theme_mode | default: 'dark' }}">
   {% include head.html %}
-
   <body class="site-shell">
-    {% include sidebar.html lang=lang %}
+    <a class="skip-link" href="#main">Skip to content</a>
+    {% include header.html lang=lang %}
 
-    <div id="main-wrapper" class="d-flex justify-content-center">
-      <div class="container d-flex flex-column px-xxl-5">
-        {% include header.html lang=lang %}
-
-        <div class="row flex-grow-1">
-          <main aria-label="Main Content" class="col-12 col-lg-11 col-xl-9 px-md-4">
-            {% if layout.refactor or layout.layout == 'default' %}
-              {% include refactor-content.html content=content lang=lang %}
-            {% else %}
-              {{ content }}
-            {% endif %}
-          </main>
-
-          {% include layout-panel.html lang=lang %}
-        </div>
-
-        {% include layout-tail.html lang=lang %}
-        {% include_cached search-results.html lang=lang %}
-      </div>
-
-      <aside aria-label="Scroll to Top">
-        <button id="back-to-top" type="button" class="btn btn-lg btn-box-shadow">
-          <i class="fas fa-angle-up"></i>
-        </button>
-      </aside>
+    <div class="{% if page.layout == 'home' %}home{% else %}wrap reading{% if page.layout == 'post' %} with-panel{% endif %}{% endif %}">
+      <main id="main">
+        {% if page.layout == 'home' %}
+          {{ content }}
+        {% elsif layout.refactor or layout.layout == 'default' %}
+          {% include refactor-content.html content=content lang=lang %}
+        {% else %}
+          {{ content }}
+        {% endif %}
+      </main>
+      {% if page.layout == 'post' %}
+        {% include layout-panel.html lang=lang %}
+      {% endif %}
     </div>
 
-    <div id="mask" class="d-none position-fixed w-100 h-100 z-1"></div>
+    {% include layout-tail.html lang=lang %}
+    {% include_cached footer.html lang=lang %}
+    <button id="back-to-top" type="button" aria-label="Back to top">{% include icon.html name="up" %}</button>
 
     {% if site.pwa.enabled %}
       {% include_cached notification.html lang=lang %}
     {% endif %}
-
     {% for _include in layout.script_includes %}
       {% assign _include_path = _include | append: '.html' %}
       {% include {{ _include_path }} %}
     {% endfor %}
-
-    {% include_cached search-loader.html lang=lang %}
+    <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
   </body>
 </html>

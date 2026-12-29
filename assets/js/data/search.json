@@ -1,0 +1,17 @@
+---
+layout: compress
+swcache: true
+---
+{% assign visible_posts = site.posts | where_exp: 'entry', 'entry.hidden != true' %}
+[
+  {% for post in visible_posts %}
+    {
+      "title": {{ post.title | jsonify }},
+      "url": {{ post.url | relative_url | jsonify }},
+      "categories": {{ post.categories | join: ', ' | jsonify }},
+      "tags": {{ post.tags | join: ', ' | jsonify }},
+      "date": {{ post.date | jsonify }},
+      "content": {% include post-description.html post=post json=true %}
+    }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+]

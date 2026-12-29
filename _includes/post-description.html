@@ -1,8 +1,7 @@
-{%- assign post = include.post | default: page -%}
-{%- assign description = post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 160 -%}
-
-{%- if description and description != empty -%}
-  <p class="post-desc">
-    {{ description }}
-  </p>
+{%- assign entry = include.post | default: post | default: page -%}
+{%- assign description = entry.description | default: entry.excerpt | strip_html | normalize_whitespace -%}
+{%- if include.json -%}
+  {{- description | jsonify -}}
+{%- else -%}
+  {{- description | truncate: 160 | escape -}}
 {%- endif -%}

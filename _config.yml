@@ -28,15 +28,11 @@ logo: /assets/img/avatar.jpg
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
-#url: "https://rafidghanim.github.io"
-url : "https://r4f.my.id"
+url: "https://r4f.my.id"
 baseurl: ""
 
 github:
   username: rafidghanim # change to your GitHub username
-
-twitter:
-  username: rafidghanim # change to your Twitter username
 
 social:
   # Change to your full name.
@@ -44,8 +40,7 @@ social:
   name: rafidghanim
   email: rafid.researcher@gmail.com # change to your email address
   links:
-    # The first element serves as the copyright owner's link
-    - https://twitter.com/rafidghanim # change to your Twitter homepage
+    # The first link is also used for the author's name on posts.
     - https://github.com/rafidghanim # change to your GitHub homepage
     - https://id.linkedin.com/in/rafid-ghani-mahadri-b7ab02256
     # Uncomment below to add more social links
@@ -156,9 +151,6 @@ pwa:
       # - "/example"  # URLs match `<SITE_URL>/example/*` will not be cached by the PWA
 
 paginate: 10
-
-# The base URL of your site
-baseurl: ""
 
 plugins:
   - jekyll-seo-tag

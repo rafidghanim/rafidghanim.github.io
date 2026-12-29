@@ -1,0 +1,10 @@
+<span class="entry-meta">
+  <time datetime="{{ include.post.date | date_to_xmlschema }}">
+    {% include icon.html name='calendar' %}
+    {{ include.post.date | date: "%b %d, %Y" }}
+  </time>
+  <span>
+    {% include icon.html name='time' %}
+    {{ include.post.content | strip_html | number_of_words: 'auto' | divided_by: 180 | at_least: 1 }} min read
+  </span>
+</span>

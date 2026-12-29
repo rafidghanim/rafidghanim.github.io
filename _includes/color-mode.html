@@ -1,0 +1,72 @@
+{% comment %}Apply the preference before CSS loads. Production HTML compression removes line breaks inside scripts.{% endcomment %}
+<meta name="theme-color" content="#090d16">
+<script id="color-mode">
+  (() => {
+    const root = document.documentElement;
+    const fallback = root.dataset.mode;
+    const key = 'color-mode';
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    let selected = fallback;
+    let fadeTimer;
+
+    function apply(mode) {
+      const dark = mode === 'dark';
+      const changed = root.dataset.mode !== mode;
+      root.dataset.mode = mode;
+      themeColor.content = dark ? '#090d16' : '#f7f9fd';
+      document.getElementById('color-toggle')?.setAttribute(
+        'aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'
+      );
+      if (changed && window.Theme) window.postMessage({ id: Theme.ID }, '*');
+    }
+
+    function restore() {
+      try {
+        const saved = localStorage.getItem(key);
+        selected = saved === 'light' || saved === 'dark' ? saved : fallback;
+      } catch { /* Keep the current selection when storage is disabled. */ }
+      apply(selected);
+    }
+
+    function reveal(button) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        apply(selected);
+        return;
+      }
+      if (!document.startViewTransition) {
+        root.dataset.themeFade = '';
+        clearTimeout(fadeTimer);
+        fadeTimer = setTimeout(() => delete root.dataset.themeFade, 250);
+        apply(selected);
+        return;
+      }
+
+      const rect = button.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.style.setProperty('--theme-origin', x + 'px ' + y + 'px');
+      root.style.setProperty('--theme-radius', Math.ceil(radius) + 'px');
+      document.startViewTransition(() => apply(selected));
+    }
+
+    restore();
+    document.addEventListener('DOMContentLoaded', () => {
+      apply(root.dataset.mode);
+      const button = document.getElementById('color-toggle');
+      button.addEventListener('click', () => {
+        selected = selected === 'dark' ? 'light' : 'dark';
+        try {
+          localStorage.setItem(key, selected);
+        } catch { /* Storage may be disabled. */ }
+        reveal(button);
+      });
+    });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) restore();
+    });
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) restore();
+    });
+  })();
+</script>

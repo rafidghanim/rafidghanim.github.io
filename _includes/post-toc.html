@@ -1,7 +1,7 @@
 {% if include.enable_toc %}
   <div id="toc-bar" class="d-flex align-items-center justify-content-between invisible">
     <span class="label text-truncate">{{ page.title }}</span>
-    <button type="button" class="toc-trigger btn me-1">
+    <button type="button" class="toc-trigger btn me-1" aria-label="Contents">
       <i class="fa-solid fa-list-ul fa-fw"></i>
     </button>
   </div>
@@ -14,7 +14,7 @@
   <dialog id="toc-popup" class="p-0">
     <div class="header d-flex flex-row align-items-center justify-content-between">
       <div class="label text-truncate py-2 ms-4">{{- page.title -}}</div>
-      <button id="toc-popup-close" type="button" class="btn mx-1 my-1 opacity-75">
+      <button id="toc-popup-close" aria-label="Close contents" type="button" class="btn mx-1 my-1 opacity-75">
         <i class="fas fa-close"></i>
       </button>
     </div>

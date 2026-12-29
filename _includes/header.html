@@ -1,3 +1,39 @@
-<div class="site-header" aria-label="Site Header">
-  {% include topbar.html lang=include.lang %}
-</div>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      {% include icon.html name="cat" %}{{ site.title }}
+    </a>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="{{ '/' | relative_url }}" {% if page.layout == 'home' %}aria-current="page"{% endif %}>Home</a>
+      {% for tab in site.tabs %}
+        {% assign key = tab.url | split: '/' | last %}
+        <a href="{{ tab.url | relative_url }}" {% if page.url contains tab.url %}aria-current="page"{% endif %}>
+          {{- site.data.locales[include.lang].tabs[key] | default: tab.title -}}
+        </a>
+      {% endfor %}
+    </nav>
+    <div class="utilities">
+      <button type="button" id="search-trigger" aria-label="Search posts" aria-keyshortcuts="/" aria-haspopup="dialog">
+        {% include icon.html name="search" %}<span>Search</span><kbd>/</kbd>
+      </button>
+      <button type="button" id="color-toggle" aria-label="Toggle color scheme">
+        {% include icon.html name="sun" %}{% include icon.html name="moon" %}
+      </button>
+      <button type="button" id="sidebar-trigger" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+        {% include icon.html name="menu" %}
+      </button>
+    </div>
+  </div>
+</header>
+<div id="mask" hidden></div>
+<dialog id="finder" aria-label="Search posts" data-index="{{ '/assets/js/data/search.json' | relative_url }}">
+  <search id="search">
+    {% include icon.html name="search" %}
+    <input id="search-input" type="search" autocomplete="off" aria-label="Search posts" placeholder="Search posts and tags…" autofocus>
+    <button type="button" id="search-cancel" aria-label="Close search">{% include icon.html name="close" %}</button>
+  </search>
+  <div id="search-result-wrapper">
+    <div id="search-hints">Recent posts</div>
+    <div id="search-results" aria-live="polite"></div>
+  </div>
+</dialog>
