@@ -1,62 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Secure Notes ctf writeup thumbnail">
-<defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#020817"/><stop offset=".58" stop-color="#07111f"/><stop offset="1" stop-color="#111827"/></linearGradient>
- <linearGradient id="accent" gradientUnits="userSpaceOnUse" x1="72" y1="0" x2="1528" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
- <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M25 0V100M0 28H100" fill="none" stroke="#173047" stroke-width="1" opacity=".55"/></pattern>
- <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#22d3ee"/></marker>
-</defs>
-<rect x="0" y="0" width="1600" height="900" rx="0" fill="url(#bg)" stroke="none" stroke-width="1"/>
-<rect x="0" y="0" width="1600" height="900" rx="0" fill="url(#grid)" stroke="none" stroke-width="1"/>
-<circle cx="1300" cy="100" r="135" fill="#22d3ee" opacity=".13" filter="url(#glow)"/>
-<circle cx="120" cy="760" r="100" fill="#38bdf8" opacity=".10" filter="url(#glow)"/>
-<rect x="72" y="70" width="1456" height="86" rx="22" fill="#0b1728" stroke="#294968" stroke-width="2"/>
-<circle cx="116" cy="113" r="12" fill="#ef4444"/>
-<circle cx="156" cy="113" r="12" fill="#f59e0b"/>
-<circle cx="196" cy="113" r="12" fill="#22c55e"/>
-<text x="244" y="122" fill="#e2e8f0" font-size="28" font-family="'DejaVu Sans Mono', monospace" font-weight="700">CTF WRITEUP</text>
-<text x="1276" y="121" fill="#22d3ee" font-size="24" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="end">WEB</text>
-<g transform="translate(1312 91)" fill="none" stroke="#9fef00" stroke-width="3" stroke-linejoin="round"><path d="M0 11L19 0L38 11L19 22Z"/><path d="M0 11V33L19 44V22"/><path d="M38 11V33L19 44"/></g>
-<text x="1364" y="110" fill="#e2e8f0" font-size="16" font-family="'DejaVu Sans Mono', monospace" font-weight="700">HACK</text>
-<text x="1364" y="130" fill="#e2e8f0" font-size="16" font-family="'DejaVu Sans Mono', monospace" font-weight="700">THE BOX</text>
-<rect x="72" y="184" width="1456" height="420" rx="24" fill="#0b1728" stroke="#315477" stroke-width="2"/>
-<rect x="100" y="220" width="420" height="300" rx="16" fill="#061323" stroke="none" stroke-width="1"/>
-<rect x="100" y="220" width="420" height="48" rx="16" fill="#0d1b2e" stroke="none" stroke-width="1"/>
-<rect x="100" y="250" width="420" height="18" rx="0" fill="#0d1b2e" stroke="none" stroke-width="1"/>
-<path d="M100 268H520" fill="none" stroke="#294968" stroke-width="1" />
-<rect x="100" y="220" width="420" height="300" rx="16" fill="none" stroke="#294968" stroke-width="2"/>
-<text x="122" y="252" fill="#22d3ee" font-size="20" font-family="'DejaVu Sans Mono', monospace" font-weight="700">REQUEST</text>
-<text x="124" y="320" fill="#c7d7e8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="400">POST /update</text>
-<text x="124" y="372" fill="#c7d7e8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="400">&quot;$rename&quot;: {</text>
-<text x="124" y="424" fill="#c7d7e8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="400">&quot;__proto__&quot;</text>
-<text x="124" y="476" fill="#22d3ee" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="600">&quot;_peername.address&quot;</text>
-<rect x="1090" y="220" width="410" height="300" rx="16" fill="#061323" stroke="none" stroke-width="1"/>
-<rect x="1090" y="220" width="410" height="48" rx="16" fill="#0d1b2e" stroke="none" stroke-width="1"/>
-<rect x="1090" y="250" width="410" height="18" rx="0" fill="#0d1b2e" stroke="none" stroke-width="1"/>
-<path d="M1090 268H1500" fill="none" stroke="#294968" stroke-width="1" />
-<rect x="1090" y="220" width="410" height="300" rx="16" fill="none" stroke="#294968" stroke-width="2"/>
-<text x="1112" y="252" fill="#38bdf8" font-size="20" font-family="'DejaVu Sans Mono', monospace" font-weight="700">TARGET</text>
-<text x="1114" y="320" fill="#c7d7e8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="400">GET /flag</text>
-<text x="1114" y="372" fill="#c7d7e8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="400">remoteAddress</text>
-<text x="1114" y="424" fill="#38bdf8" font-size="21" font-family="'DejaVu Sans Mono', monospace" font-weight="600">127.0.0.1</text>
-<text x="800" y="244" fill="#22d3ee" font-size="22" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">EXPLOIT CHAIN</text>
-<rect x="625" y="282" width="350" height="62" rx="14" fill="#0c1b2e" stroke="#315477" stroke-width="3"/>
-<text x="800" y="321" fill="#e2e8f0" font-size="22" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">$RENAME INJECT</text>
-<path d="M800 346V364" fill="none" stroke="#42617d" stroke-width="3" marker-end="url(#arrow)"/>
-<rect x="625" y="370" width="350" height="62" rx="14" fill="#0c1b2e" stroke="#315477" stroke-width="3"/>
-<text x="800" y="409" fill="#e2e8f0" font-size="22" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">PROTO POLLUTION</text>
-<path d="M800 434V452" fill="none" stroke="#42617d" stroke-width="3" marker-end="url(#arrow)"/>
-<rect x="625" y="458" width="350" height="62" rx="14" fill="#0c1b2e" stroke="#22d3ee" stroke-width="3"/>
-<text x="800" y="497" fill="#22d3ee" font-size="22" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">LOCALHOST BYPASS</text>
-<path d="M530 380H610" fill="none" stroke="url(#accent)" stroke-width="7" marker-end="url(#arrow)" filter="url(#glow)"/>
-<path d="M985 380H1080" fill="none" stroke="url(#accent)" stroke-width="7" marker-end="url(#arrow)" filter="url(#glow)"/>
-<rect x="72" y="626" width="140" height="52" rx="26" fill="#0c1728" stroke="#315477" stroke-width="2"/>
-<text x="142.0" y="659" fill="#22d3ee" font-size="18" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">WEB</text>
-<rect x="230" y="626" width="188" height="52" rx="26" fill="#0c1728" stroke="#315477" stroke-width="2"/>
-<text x="324.0" y="659" fill="#cbd5e1" font-size="18" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">CTF WRITEUP</text>
-<rect x="436" y="626" width="284" height="52" rx="26" fill="#0c1728" stroke="#315477" stroke-width="2"/>
-<text x="578.0" y="659" fill="#cbd5e1" font-size="18" font-family="'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="middle">TECHNICAL BREAKDOWN</text>
-<text x="72" y="778" fill="#f1f5f9" font-size="86" font-family="'DejaVu Sans', Arial, sans-serif" font-weight="800">SECURE NOTES</text>
-<text x="72" y="832" fill="#9fb6d1" font-size="29" font-family="'DejaVu Sans Mono', monospace" font-weight="400">Mongoose $rename injection / prototype pollution / localhost bypass</text>
-<rect x="72" y="858" width="520" height="10" rx="5" fill="url(#accent)" stroke="none" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" data-theme="light" aria-label="SECURE NOTES ctf writeup thumbnail">
+<rect width="1600" height="900" fill="#f7f9fd"/>
+<g transform="translate(1260 339)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-240 -200h520" stroke="#ccd9f2" stroke-width="3" stroke-dasharray="0.1 23.9"/>
+<path d="M-240 -176h520" stroke="#ccd9f2" stroke-width="3" stroke-dasharray="0.1 23.9"/>
+<path d="M-240 -152h520" stroke="#ccd9f2" stroke-width="3" stroke-dasharray="0.1 23.9"/>
+<path d="M-240 -128h520" stroke="#ccd9f2" stroke-width="3" stroke-dasharray="0.1 23.9"/>
+<path d="M-240 -104h520" stroke="#ccd9f2" stroke-width="3" stroke-dasharray="0.1 23.9"/>
+<path d="M-240 -80h520" stroke="#ccd9f2" stroke-width="3" stroke-dasharray="0.1 23.9"/>
+<path d="M-240 -56h520" stroke="#ccd9f2" stroke-width="3" stroke-dasharray="0.1 23.9"/>
+<path d="M-240 -32h520" stroke="#ccd9f2" stroke-width="3" stroke-dasharray="0.1 23.9"/>
+<path d="M-240 -8h520" stroke="#ccd9f2" stroke-width="3" stroke-dasharray="0.1 23.9"/>
+<path d="M-240 16h520" stroke="#ccd9f2" stroke-width="3" stroke-dasharray="0.1 23.9"/>
+<path d="M-240 40h520" stroke="#ccd9f2" stroke-width="3" stroke-dasharray="0.1 23.9"/>
+<path d="M-240 64h520" stroke="#ccd9f2" stroke-width="3" stroke-dasharray="0.1 23.9"/>
+<path d="M-240 88h520" stroke="#ccd9f2" stroke-width="3" stroke-dasharray="0.1 23.9"/>
+<path d="M-240 112h520" stroke="#ccd9f2" stroke-width="3" stroke-dasharray="0.1 23.9"/>
+<path d="M-240 136h520" stroke="#ccd9f2" stroke-width="3" stroke-dasharray="0.1 23.9"/>
+<path d="M-240 160h520" stroke="#ccd9f2" stroke-width="3" stroke-dasharray="0.1 23.9"/>
+<path d="M-240 184h520" stroke="#ccd9f2" stroke-width="3" stroke-dasharray="0.1 23.9"/>
+<path d="M-237 -180h18m-9 -9v18" stroke="#a1b9e6" stroke-width="2" fill="none"/>
+<path d="M-237 180h18m-9 -9v18" stroke="#a1b9e6" stroke-width="2" fill="none"/>
+<path d="M219 -180h18m-9 -9v18" stroke="#a1b9e6" stroke-width="2" fill="none"/>
+<path d="M219 180h18m-9 -9v18" stroke="#a1b9e6" stroke-width="2" fill="none"/>
+<path d="M-226 80C-257 11 148 -155 204 -96" stroke="#5545c9" stroke-width="4" fill="none"/>
+<g transform="rotate(-16)">
+<ellipse cx="-16" cy="-10" rx="154" ry="154" stroke="#145fc7" stroke-width="5" fill="#e1ecff"/>
+<ellipse cx="-16" cy="-10" rx="62" ry="154" stroke="#145fc7" stroke-width="3" fill="none"/>
+<ellipse cx="-16" cy="-10" rx="116" ry="154" stroke="#145fc7" stroke-width="3" fill="none"/>
+<path d="M-16 -164V144M-170 -10H138M-153 -80Q-16 -40 121 -80M-153 60Q-16 20 121 60M-115 -128Q-16 -92 83 -128M-115 108Q-16 72 83 108" stroke="#145fc7" stroke-width="3" fill="none"/>
+</g>
+<path d="M-226 80C-180 161 251 -47 204 -96" stroke="#5545c9" stroke-width="5" fill="none"/>
+<ellipse cx="-165" cy="96" rx="12" ry="12" stroke="#f7f9fd" stroke-width="3" fill="#5545c9"/>
+<ellipse cx="191" cy="-44" rx="10" ry="10" stroke="#f7f9fd" stroke-width="3" fill="#145fc7"/>
+<path d="M49 6L189 69L133 85L174 150L136 174L94 108L56 152Z" stroke="#f7f9fd" stroke-width="14" fill="#2459d5"/>
+<path d="M49 6L189 69L133 85L174 150L136 174L94 108L56 152Z" stroke="#145fc7" stroke-width="4" fill="none"/>
+</g>
+<path transform="translate(78 37) scale(2.15)" fill="#145fc7" fill-rule="evenodd" d="M2 3h3v2h3v2h8V5h3V3h3v8h2v8h-2v2h-3v1H5v-1H2v-2H0v-8h2zm4 9v5h3v-5zm9 0v5h3v-5z"/>
+<text x="150" y="75" fill="#0e1a31" font-size="32" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">blog.r4f.my.id</text>
+<path d="M452 40V84" stroke="#d9e1ef" stroke-width="2" fill="none"/>
+<path d="M486 51l19 -11 19 11v22l-19 11-19 -11ZM486 51l19 11 19 -11M505 62v22" stroke="#457400" stroke-width="3" fill="none"/>
+<text x="538" y="59" fill="#0e1a31" font-size="17" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">HACK</text>
+<text x="538" y="80" fill="#0e1a31" font-size="17" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">THE BOX</text>
+<text x="1520" y="73" fill="#145fc7" font-size="28" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="end">WEB</text>
+<path d="M1445 46l-12 32" stroke="#a1b9e6" stroke-width="4" fill="none"/>
+<text x="1409" y="73" fill="#53647e" font-size="26" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="end">CTF WRITEUP</text>
+<path d="M80 120H1520" stroke="#d9e1ef" stroke-width="2" fill="none"/>
+<text x="76" y="337" fill="#0e1a31" font-size="104" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-weight="800">SECURE NOTES</text>
+<text x="82" y="419" fill="#32425c" font-size="31" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">Mongoose $rename | Prototype Pollution</text>
+<rect y="576" width="1600" height="324" fill="#ffffff"/>
+<path d="M0 576H1600M550 621V848M1050 621V848" stroke="#d9e1ef" stroke-width="2" fill="none"/>
+<text x="80" y="644" fill="#53647e" font-size="25" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">01</text>
+<path d="M140 622l-10 26" stroke="#a1b9e6" stroke-width="3" fill="none"/>
+<text x="159" y="644" fill="#145fc7" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">REQUEST</text>
+<text x="80" y="705" fill="#32425c" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">POST /update</text>
+<text x="80" y="750" fill="#32425c" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">&quot;$rename&quot;: {</text>
+<text x="80" y="795" fill="#32425c" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">&quot;__proto__&quot;</text>
+<text x="80" y="840" fill="#32425c" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">&quot;_peername.address&quot;</text>
+<text x="580" y="644" fill="#53647e" font-size="25" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">02</text>
+<path d="M640 622l-10 26" stroke="#a1b9e6" stroke-width="3" fill="none"/>
+<text x="659" y="644" fill="#145fc7" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">EXPLOIT CHAIN</text>
+<path d="M589 697v132" stroke="#a1b9e6" stroke-width="3" fill="none"/>
+<circle cx="589" cy="697" r="8" fill="#ffffff" stroke="#145fc7" stroke-width="4"/>
+<text x="622" y="706" fill="#0e1a31" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">$RENAME INJECT</text>
+<circle cx="589" cy="763" r="8" fill="#ffffff" stroke="#145fc7" stroke-width="4"/>
+<text x="622" y="772" fill="#0e1a31" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">PROTOTYPE POLLUTION</text>
+<circle cx="589" cy="829" r="8" fill="#145fc7" stroke="#145fc7" stroke-width="4"/>
+<text x="622" y="838" fill="#0e1a31" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">LOCALHOST BYPASS</text>
+<text x="1080" y="644" fill="#53647e" font-size="25" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">03</text>
+<path d="M1140 622l-10 26" stroke="#a1b9e6" stroke-width="3" fill="none"/>
+<text x="1159" y="644" fill="#145fc7" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">TARGET</text>
+<text x="1080" y="705" fill="#32425c" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">GET /flag</text>
+<text x="1080" y="750" fill="#32425c" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">remoteAddress</text>
+<text x="1080" y="795" fill="#32425c" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">127.0.0.1</text>
 </svg>

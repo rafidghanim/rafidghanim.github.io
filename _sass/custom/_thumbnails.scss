@@ -1,0 +1,14 @@
+// Chirpy moves the image's mode class onto the preview link on article pages.
+// Apply after layout display rules, independently of the OS color scheme.
+.story .cover img, .entry img, .post-header .preview-img {
+  [data-mode='dark'] &.light,
+  [data-mode='light'] &.dark { display: none; }
+}
+
+// Match the featured cover's surround without changing the image box.
+.entry img, .post-header .preview-img:not(.no-bg) {
+  &:is(.light, .dark) {
+    background: var(--lift);
+    box-shadow: inset 0 0 0 1px var(--main-border-color);
+  }
+}

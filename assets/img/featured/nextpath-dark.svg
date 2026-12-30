@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" data-theme="dark" aria-label="NEXTPATH ctf writeup thumbnail">
+<rect width="1600" height="900" fill="#090d16"/>
+<g transform="translate(1260 339)" stroke-linecap="round" stroke-linejoin="round">
+<defs><radialGradient id="sky"><stop stop-color="#152e55"/><stop offset="1" stop-color="#090d16"/></radialGradient></defs><ellipse rx="280" ry="218" fill="url(#sky)"/>
+<path d="M-240 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-200 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-160 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-120 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-80 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-40 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M0 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M40 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M80 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M120 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M160 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M200 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M240 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 -160h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 -120h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 -80h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 -40h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 0h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 40h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 80h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 120h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 160h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-207 -120h14m-7 -7v14" stroke="#75b5ff" stroke-width="2" fill="none"/>
+<path d="M193 -160h14m-7 -7v14" stroke="#75b5ff" stroke-width="2" fill="none"/>
+<path d="M-167 160h14m-7 -7v14" stroke="#75b5ff" stroke-width="2" fill="none"/>
+<path d="M233 80h14m-7 -7v14" stroke="#75b5ff" stroke-width="2" fill="none"/>
+<path d="M-226 80C-257 11 148 -155 204 -96" stroke="#aa9aff" stroke-width="4" fill="none"/>
+<g transform="rotate(-16)">
+<ellipse cx="-16" cy="-10" rx="154" ry="154" stroke="#75b5ff" stroke-width="5" fill="#152e55"/>
+<ellipse cx="-16" cy="-10" rx="62" ry="154" stroke="#75b5ff" stroke-width="3" fill="none"/>
+<ellipse cx="-16" cy="-10" rx="116" ry="154" stroke="#75b5ff" stroke-width="3" fill="none"/>
+<path d="M-16 -164V144M-170 -10H138M-153 -80Q-16 -40 121 -80M-153 60Q-16 20 121 60M-115 -128Q-16 -92 83 -128M-115 108Q-16 72 83 108" stroke="#75b5ff" stroke-width="3" fill="none"/>
+</g>
+<path d="M-226 80C-180 161 251 -47 204 -96" stroke="#aa9aff" stroke-width="5" fill="none"/>
+<ellipse cx="-165" cy="96" rx="12" ry="12" stroke="#090d16" stroke-width="3" fill="#aa9aff"/>
+<ellipse cx="191" cy="-44" rx="10" ry="10" stroke="#090d16" stroke-width="3" fill="#75b5ff"/>
+<path d="M49 6L189 69L133 85L174 150L136 174L94 108L56 152Z" stroke="#090d16" stroke-width="14" fill="#3865e6"/>
+<path d="M49 6L189 69L133 85L174 150L136 174L94 108L56 152Z" stroke="#75b5ff" stroke-width="4" fill="none"/>
+</g>
+<path transform="translate(78 37) scale(2.15)" fill="#75b5ff" fill-rule="evenodd" d="M2 3h3v2h3v2h8V5h3V3h3v8h2v8h-2v2h-3v1H5v-1H2v-2H0v-8h2zm4 9v5h3v-5zm9 0v5h3v-5z"/>
+<text x="150" y="75" fill="#f5f7ff" font-size="32" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">blog.r4f.my.id</text>
+<path d="M452 40V84" stroke="#29364c" stroke-width="2" fill="none"/>
+<path d="M486 51l19 -11 19 11v22l-19 11-19 -11ZM486 51l19 11 19 -11M505 62v22" stroke="#9fef00" stroke-width="3" fill="none"/>
+<text x="538" y="59" fill="#f5f7ff" font-size="17" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">HACK</text>
+<text x="538" y="80" fill="#f5f7ff" font-size="17" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">THE BOX</text>
+<text x="1520" y="73" fill="#75b5ff" font-size="28" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="end">WEB</text>
+<path d="M1445 46l-12 32" stroke="#354f78" stroke-width="4" fill="none"/>
+<text x="1409" y="73" fill="#99a7be" font-size="26" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="end">CTF WRITEUP</text>
+<path d="M80 120H1520" stroke="#29364c" stroke-width="2" fill="none"/>
+<text x="76" y="337" fill="#f5f7ff" font-size="116" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-weight="800">NEXTPATH</text>
+<text x="82" y="419" fill="#c6cddd" font-size="31" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">Next.js API | duplicate query params</text>
+<text x="82" y="462" fill="#c6cddd" font-size="31" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">| multiline regex | path truncation</text>
+<rect y="576" width="1600" height="324" fill="#101723"/>
+<path d="M0 576H1600M550 621V848M1050 621V848" stroke="#29364c" stroke-width="2" fill="none"/>
+<text x="80" y="644" fill="#99a7be" font-size="25" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">01</text>
+<path d="M140 622l-10 26" stroke="#354f78" stroke-width="3" fill="none"/>
+<text x="159" y="644" fill="#75b5ff" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">REQUEST</text>
+<text x="80" y="705" fill="#c6cddd" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">GET /api/team</text>
+<text x="80" y="750" fill="#c6cddd" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">?id=1%0A</text>
+<text x="80" y="795" fill="#c6cddd" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">&amp;id=../../../../proc/..</text>
+<text x="80" y="840" fill="#c6cddd" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">flag.txt</text>
+<text x="580" y="644" fill="#99a7be" font-size="25" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">02</text>
+<path d="M640 622l-10 26" stroke="#354f78" stroke-width="3" fill="none"/>
+<text x="659" y="644" fill="#75b5ff" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">EXPLOIT CHAIN</text>
+<path d="M589 697v132" stroke="#354f78" stroke-width="3" fill="none"/>
+<circle cx="589" cy="697" r="8" fill="#101723" stroke="#75b5ff" stroke-width="4"/>
+<text x="622" y="706" fill="#f5f7ff" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">REGEX BYPASS</text>
+<circle cx="589" cy="763" r="8" fill="#101723" stroke="#75b5ff" stroke-width="4"/>
+<text x="622" y="772" fill="#f5f7ff" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">ARRAY INCLUDES</text>
+<circle cx="589" cy="829" r="8" fill="#75b5ff" stroke="#75b5ff" stroke-width="4"/>
+<text x="622" y="838" fill="#f5f7ff" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">SLICE(0, 100)</text>
+<text x="1080" y="644" fill="#99a7be" font-size="25" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">03</text>
+<path d="M1140 622l-10 26" stroke="#354f78" stroke-width="3" fill="none"/>
+<text x="1159" y="644" fill="#75b5ff" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">TARGET</text>
+<text x="1080" y="705" fill="#c6cddd" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">path.join(&quot;team&quot;, id)</text>
+<text x="1080" y="750" fill="#c6cddd" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">&quot;.png&quot; truncated</text>
+<text x="1080" y="795" fill="#c6cddd" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">fs.readFileSync()</text>
+<text x="1080" y="840" fill="#c6cddd" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">/flag.txt</text>
+</svg>

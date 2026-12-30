@@ -1,0 +1,54 @@
+{%- comment -%}
+  A local cover.ext can have cover-light.ext and/or cover-dark.ext siblings.
+  Use the configured file for a missing variant. A single source stays unthemed.
+{%- endcomment -%}
+{%- assign thumb = include.post.image -%}
+{%- assign original = thumb.path | default: thumb -%}
+{%- assign modes = 'light,dark' | split: ',' -%}
+{%- assign sources = '' | split: ',' -%}
+
+{%- unless original contains ':' or original contains '//' -%}
+  {%- assign prefix = include.post.media_subpath | prepend: '/' | append: '/' -%}
+  {%- assign local_path = prefix | append: original | replace: '///', '/' | replace: '//', '/' -%}
+  {%- assign ext = original | split: '.' | last | prepend: '.' -%}
+  {%- assign length = original.size | minus: ext.size -%}
+  {%- assign stem = original | slice: 0, length -%}
+  {%- assign suffix = stem | split: '-' | last -%}
+  {%- if suffix == 'light' or suffix == 'dark' -%}
+    {%- assign length = length | minus: suffix.size | minus: 1 -%}
+    {%- assign stem = stem | slice: 0, length -%}
+  {%- endif -%}
+
+  {%- assign paths = site.static_files | map: 'path' -%}
+  {%- for mode in modes -%}
+    {%- assign candidate = stem | append: '-' | append: mode | append: ext -%}
+    {%- assign path = prefix | append: candidate | replace: '///', '/' | replace: '//', '/' -%}
+    {%- if paths contains path -%}
+      {%- assign sources = sources | push: candidate -%}
+    {%- elsif paths contains local_path -%}
+      {%- assign sources = sources | push: original -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endunless -%}
+
+{%- if sources == empty -%}
+  {%- assign sources = sources | push: original -%}
+{%- endif -%}
+{%- assign sources = sources | uniq -%}
+{%- for source in sources -%}
+  {%- assign mode = '' -%}
+  {%- if sources.size == 2 -%}
+    {%- assign mode = modes[forloop.index0] -%}
+  {%- endif -%}
+  {%- if include.preview -%}
+    {%- comment -%}Chirpy resolves the raw src and wraps this image in a zoom link.{%- endcomment -%}
+    <img src="{{ source }}" class="preview-img{% if mode != empty %} {{ mode }}{% endif %}{% if thumb.no_bg %} no-bg{% endif %}" alt="{{ thumb.alt | default: 'Preview Image' | xml_escape }}" w="1200" h="630"{% if thumb.lqip %} lqip="{{ thumb.lqip }}"{% endif %}>
+  {%- else -%}
+    <img
+      src="{% include media-url.html src=source subpath=include.post.media_subpath %}"
+      {% if mode != empty %}class="{{ mode }}"{% endif %}
+      alt="{% if include.featured %}{{ thumb.alt | escape }}{% endif %}"
+      loading="lazy"
+    >
+  {%- endif -%}
+{%- endfor -%}

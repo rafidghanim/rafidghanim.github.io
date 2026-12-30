@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" data-theme="dark" aria-label="Raining Primes ctf writeup thumbnail">
+<rect width="1600" height="900" fill="#090d16"/>
+<g transform="translate(1260 339)" stroke-linecap="round" stroke-linejoin="round">
+<defs><radialGradient id="sky"><stop stop-color="#152e55"/><stop offset="1" stop-color="#090d16"/></radialGradient></defs><ellipse rx="280" ry="218" fill="url(#sky)"/>
+<path d="M-240 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-200 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-160 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-120 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-80 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-40 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M0 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M40 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M80 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M120 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M160 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M200 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M240 -200v400" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 -160h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 -120h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 -80h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 -40h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 0h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 40h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 80h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 120h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-270 160h540" stroke="#203356" stroke-width="1" fill="none"/>
+<path d="M-207 -120h14m-7 -7v14" stroke="#75b5ff" stroke-width="2" fill="none"/>
+<path d="M193 -160h14m-7 -7v14" stroke="#75b5ff" stroke-width="2" fill="none"/>
+<path d="M-167 160h14m-7 -7v14" stroke="#75b5ff" stroke-width="2" fill="none"/>
+<path d="M233 80h14m-7 -7v14" stroke="#75b5ff" stroke-width="2" fill="none"/>
+<ellipse cx="0" cy="0" rx="172" ry="172" stroke="#75b5ff" stroke-width="4" fill="#152e55"/>
+<ellipse cx="0" cy="0" rx="155" ry="155" stroke="#354f78" stroke-width="2" fill="#101723"/>
+<path d="M119.0 0.0L145.0 0.0" stroke="#75b5ff" stroke-width="5" fill="none"/>
+<path d="M133.3 14.0L144.2 15.2" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M131.1 27.9L141.8 30.1" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M127.4 41.4L137.9 44.8" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M122.4 54.5L132.5 59.0" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M103.1 59.5L125.6 72.5" stroke="#75b5ff" stroke-width="5" fill="none"/>
+<path d="M108.4 78.8L117.3 85.2" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M99.6 89.7L107.8 97.0" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M89.7 99.6L97.0 107.8" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M78.8 108.4L85.2 117.3" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M59.5 103.1L72.5 125.6" stroke="#75b5ff" stroke-width="5" fill="none"/>
+<path d="M54.5 122.4L59.0 132.5" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M41.4 127.4L44.8 137.9" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M27.9 131.1L30.1 141.8" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M14.0 133.3L15.2 144.2" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M0.0 119.0L0.0 145.0" stroke="#75b5ff" stroke-width="5" fill="none"/>
+<path d="M-14.0 133.3L-15.2 144.2" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-27.9 131.1L-30.1 141.8" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-41.4 127.4L-44.8 137.9" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-54.5 122.4L-59.0 132.5" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-59.5 103.1L-72.5 125.6" stroke="#75b5ff" stroke-width="5" fill="none"/>
+<path d="M-78.8 108.4L-85.2 117.3" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-89.7 99.6L-97.0 107.8" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-99.6 89.7L-107.8 97.0" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-108.4 78.8L-117.3 85.2" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-103.1 59.5L-125.6 72.5" stroke="#75b5ff" stroke-width="5" fill="none"/>
+<path d="M-122.4 54.5L-132.5 59.0" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-127.4 41.4L-137.9 44.8" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-131.1 27.9L-141.8 30.1" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-133.3 14.0L-144.2 15.2" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-119.0 0.0L-145.0 0.0" stroke="#75b5ff" stroke-width="5" fill="none"/>
+<path d="M-133.3 -14.0L-144.2 -15.2" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-131.1 -27.9L-141.8 -30.1" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-127.4 -41.4L-137.9 -44.8" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-122.4 -54.5L-132.5 -59.0" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-103.1 -59.5L-125.6 -72.5" stroke="#75b5ff" stroke-width="5" fill="none"/>
+<path d="M-108.4 -78.8L-117.3 -85.2" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-99.6 -89.7L-107.8 -97.0" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-89.7 -99.6L-97.0 -107.8" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-78.8 -108.4L-85.2 -117.3" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-59.5 -103.1L-72.5 -125.6" stroke="#75b5ff" stroke-width="5" fill="none"/>
+<path d="M-54.5 -122.4L-59.0 -132.5" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-41.4 -127.4L-44.8 -137.9" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-27.9 -131.1L-30.1 -141.8" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-14.0 -133.3L-15.2 -144.2" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M-0.0 -119.0L-0.0 -145.0" stroke="#75b5ff" stroke-width="5" fill="none"/>
+<path d="M14.0 -133.3L15.2 -144.2" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M27.9 -131.1L30.1 -141.8" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M41.4 -127.4L44.8 -137.9" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M54.5 -122.4L59.0 -132.5" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M59.5 -103.1L72.5 -125.6" stroke="#75b5ff" stroke-width="5" fill="none"/>
+<path d="M78.8 -108.4L85.2 -117.3" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M89.7 -99.6L97.0 -107.8" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M99.6 -89.7L107.8 -97.0" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M108.4 -78.8L117.3 -85.2" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M103.1 -59.5L125.6 -72.5" stroke="#75b5ff" stroke-width="5" fill="none"/>
+<path d="M122.4 -54.5L132.5 -59.0" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M127.4 -41.4L137.9 -44.8" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M131.1 -27.9L141.8 -30.1" stroke="#354f78" stroke-width="3" fill="none"/>
+<path d="M133.3 -14.0L144.2 -15.2" stroke="#354f78" stroke-width="3" fill="none"/>
+<ellipse cx="0" cy="0" rx="98" ry="98" stroke="#75b5ff" stroke-width="5" fill="#254784"/>
+<ellipse cx="0" cy="0" rx="82" ry="82" stroke="#75b5ff" stroke-width="3" fill="#3865e6"/>
+<path d="M-12 7A28 28 0 1 1 12 7L22 50H-22Z" stroke="#e1efff" stroke-width="2" fill="#e1efff"/>
+<path d="M-13 -194H13L0 -176Z" stroke="#aa9aff" stroke-width="3" fill="#aa9aff"/>
+<path d="M-186 -46A192 192 0 0 0 46 186M70 -179A192 192 0 0 1 178 72" stroke="#aa9aff" stroke-width="4" fill="none"/>
+</g>
+<path transform="translate(78 37) scale(2.15)" fill="#75b5ff" fill-rule="evenodd" d="M2 3h3v2h3v2h8V5h3V3h3v8h2v8h-2v2h-3v1H5v-1H2v-2H0v-8h2zm4 9v5h3v-5zm9 0v5h3v-5z"/>
+<text x="150" y="75" fill="#f5f7ff" font-size="32" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">blog.r4f.my.id</text>
+<path d="M452 40V84" stroke="#29364c" stroke-width="2" fill="none"/>
+<path d="M486 51l19 -11 19 11v22l-19 11-19 -11ZM486 51l19 11 19 -11M505 62v22" stroke="#9fef00" stroke-width="3" fill="none"/>
+<text x="538" y="59" fill="#f5f7ff" font-size="17" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">HACK</text>
+<text x="538" y="80" fill="#f5f7ff" font-size="17" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">THE BOX</text>
+<text x="1520" y="73" fill="#75b5ff" font-size="28" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="end">CRYPTO</text>
+<path d="M1394 46l-12 32" stroke="#354f78" stroke-width="4" fill="none"/>
+<text x="1358" y="73" fill="#99a7be" font-size="26" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700" text-anchor="end">CTF WRITEUP</text>
+<path d="M80 120H1520" stroke="#29364c" stroke-width="2" fill="none"/>
+<text x="76" y="337" fill="#f5f7ff" font-size="94" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-weight="800">RAINING PRIMES</text>
+<text x="82" y="419" fill="#c6cddd" font-size="31" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">AGCD / LLL lattice / homomorphic key reset</text>
+<text x="82" y="462" fill="#c6cddd" font-size="31" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">/ RSA factorization</text>
+<rect y="576" width="1600" height="324" fill="#101723"/>
+<path d="M0 576H1600M550 621V848M1050 621V848" stroke="#29364c" stroke-width="2" fill="none"/>
+<text x="80" y="644" fill="#99a7be" font-size="25" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">01</text>
+<path d="M140 622l-10 26" stroke="#354f78" stroke-width="3" fill="none"/>
+<text x="159" y="644" fill="#75b5ff" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">ORACLE &amp; RSA</text>
+<text x="80" y="705" fill="#c6cddd" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">p = a * r + b</text>
+<text x="80" y="750" fill="#c6cddd" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">k1 = [r + 2] * 256</text>
+<text x="80" y="795" fill="#c6cddd" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">n = f(r)</text>
+<text x="80" y="840" fill="#c6cddd" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">e = 65537</text>
+<text x="580" y="644" fill="#99a7be" font-size="25" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">02</text>
+<path d="M640 622l-10 26" stroke="#354f78" stroke-width="3" fill="none"/>
+<text x="659" y="644" fill="#75b5ff" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">EXPLOIT CHAIN</text>
+<path d="M589 697v132" stroke="#354f78" stroke-width="3" fill="none"/>
+<circle cx="589" cy="697" r="8" fill="#101723" stroke="#75b5ff" stroke-width="4"/>
+<text x="622" y="706" fill="#f5f7ff" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">SDA LATTICE -&gt; r</text>
+<circle cx="589" cy="763" r="8" fill="#101723" stroke="#75b5ff" stroke-width="4"/>
+<text x="622" y="772" fill="#f5f7ff" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">ZERO AES KEY</text>
+<circle cx="589" cy="829" r="8" fill="#75b5ff" stroke="#75b5ff" stroke-width="4"/>
+<text x="622" y="838" fill="#f5f7ff" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">Factor n(r)</text>
+<text x="1080" y="644" fill="#99a7be" font-size="25" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">03</text>
+<path d="M1140 622l-10 26" stroke="#354f78" stroke-width="3" fill="none"/>
+<text x="1159" y="644" fill="#75b5ff" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="700">PLAINTEXT</text>
+<text x="1080" y="705" fill="#c6cddd" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">r (640-bit prime)</text>
+<text x="1080" y="750" fill="#c6cddd" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">key = 0x00 * 32</text>
+<text x="1080" y="795" fill="#c6cddd" font-size="27" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-weight="400">flag decrypted</text>
+</svg>

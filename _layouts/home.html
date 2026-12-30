@@ -47,12 +47,7 @@ layout: default
           <a class="story" href="{{ post.url | relative_url }}">
             <span class="cover">
               {% if post.image %}
-                {% assign src = post.image.path | default: post.image %}
-                <img
-                  src="{% include media-url.html src=src subpath=post.media_subpath %}"
-                  alt="{{ post.image.alt | default: '' | escape }}"
-                  loading="lazy"
-                >
+                {% include post-thumbnail.html post=post featured=true %}
               {% else %}
                 {% include icon.html name="posts" %}
               {% endif %}
@@ -88,8 +83,7 @@ layout: default
         {% include entry-meta.html post=post %}
       </div>
       {% if post.image %}
-        {% assign src = post.image.path | default: post.image %}
-        <img alt="" loading="lazy" src="{% include media-url.html src=src subpath=post.media_subpath %}">
+        {% include post-thumbnail.html post=post %}
       {% endif %}
     </a>
   {% endfor %}
